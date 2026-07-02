@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Génie en 90 Jours — AI Agent Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@400;700;900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #2a2a3a;
+    --accent: #ff4d6d;
+    --accent2: #7c3aed;
+    --accent3: #06b6d4;
+    --gold: #f59e0b;
+    --text: #e8e8f0;
+    --muted: #6b7280;
+    --green: #10b981;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(124,58,237,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,58,237,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    position: relative;
+    padding: 60px 40px 40px;
+    border-bottom: 1px solid var(--border);
+    z-index: 1;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,77,109,0.12);
+    border: 1px solid rgba(255,77,109,0.3);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  h1 {
+    font-size: clamp(36px, 5vw, 72px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+  h1 span.red { color: var(--accent); }
+  h1 span.pu { color: var(--accent2); }
+  .subtitle {
+    margin-top: 16px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    gap: 0;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+    overflow-x: auto;
+  }
+  .nav-tab {
+    padding: 18px 24px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN CONTENT */
+  main {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .card-icon {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    border-radius: 2px;
+  }
+  .card-title { font-size: 18px; font-weight: 700; }
+  .card-sub { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* GRID LAYOUTS */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  @media(max-width: 900px) { .grid-2,.grid-3 { grid-template-columns: 1fr; } }
+
+  /* CHINESE VOCAB */
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .char-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .char-card:hover { border-color: var(--accent3); transform: translateY(-2px); }
+  .char-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent3);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  .char-card:hover::before { transform: scaleX(1); }
+  .hanzi {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--accent3);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pinyin {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .meaning { font-size: 13px; color: var(--muted); }
+  .tech-context {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: rgba(6,182,212,0.08);
+    border-left: 2px solid var(--accent3);
+    font-size: 11px;
+    color: var(--accent3);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* TONE BARS */
+  .tone-section { margin-bottom: 28px; }
+  .tone-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .tones-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+  .tone-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .tone-num { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .tone-1 { color: #ef4444; }
+  .tone-2 { color: #f59e0b; }
+  .tone-3 { color: #10b981; }
+  .tone-4 { color: #6366f1; }
+  .tone-mark { font-family: 'Noto Sans SC', sans-serif; font-size: 22px; }
+  .tone-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  /* PROGRESS / TIMELINE */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -34px;
+    top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+  }
+  .tl-week {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tl-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .tl-tasks { list-style: none; }
+  .tl-tasks li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    font-family: 'Space Mono', monospace;
+  }
+  .tl-tasks li::before { content: '→'; position: absolute; left: 0; color: var(--accent3); }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: #0d0d14;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  .c-kw { color: #c792ea; }
+  .c-fn { color: #82aaff; }
+  .c-str { color: #c3e88d; }
+  .c-cm { color: #546e7a; }
+  .c-num { color: #f78c6c; }
+  .c-cls { color: var(--gold); }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+  .quiz-q { font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .quiz-opt {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+    font-family: 'Space Mono', monospace;
+  }
+  .quiz-opt:hover { border-color: var(--accent2); color: var(--accent2); }
+  .quiz-opt.correct { border-color: var(--green); color: var(--green); background: rgba(16,185,129,0.08); }
+  .quiz-opt.wrong { border-color: var(--accent); color: var(--accent); background: rgba(255,77,109,0.08); }
+  .quiz-feedback {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(16,185,129,0.1); border: 1px solid var(--green); color: var(--green); }
+  .quiz-feedback.fail { background: rgba(255,77,109,0.1); border: 1px solid var(--accent); color: var(--accent); }
+
+  /* SKILLS MATRIX */
+  .skill-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-name { flex: 1; font-size: 14px; font-weight: 700; }
+  .skill-sub { font-size: 11px; color: var(--muted); font-family: 'Space Mono', monospace; }
+  .skill-bar-wrap { width: 200px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .skill-bar { height: 100%; border-radius: 2px; transition: width 1s ease; }
+  .skill-week { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); width: 70px; text-align: right; }
+
+  /* STATS */
+  .stats-row { display: flex; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
+  .stat-box {
+    flex: 1;
+    min-width: 120px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .stat-num { font-size: 36px; font-weight: 800; line-height: 1; }
+  .stat-label { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* PROJECT */
+  .arch-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+  }
+  .arch-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .arch-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .arch-desc { font-size: 13px; color: var(--muted); }
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    margin: 3px 2px;
+    letter-spacing: 1px;
+  }
+  .tag-cyan { background: rgba(6,182,212,0.1); color: var(--accent3); border: 1px solid rgba(6,182,212,0.2); }
+  .tag-purple { background: rgba(124,58,237,0.1); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+  .tag-red { background: rgba(255,77,109,0.1); color: var(--accent); border: 1px solid rgba(255,77,109,0.2); }
+  .tag-gold { background: rgba(245,158,11,0.1); color: var(--gold); border: 1px solid rgba(245,158,11,0.2); }
+  .tag-green { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+
+  /* DAILY TRACKER */
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-top: 12px;
+  }
+  .day-cell {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .day-cell:hover { transform: scale(1.2); }
+  .day-cell.d1 { background: rgba(255,77,109,0.3); }
+  .day-cell.d2 { background: rgba(255,77,109,0.5); }
+  .day-cell.d3 { background: rgba(255,77,109,0.7); }
+  .day-cell.d4 { background: var(--accent); }
+
+  /* SENTENCE BUILDER */
+  .sentence-block {
+    background: var(--surface);
+    border-left: 3px solid var(--accent2);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    border-radius: 0 4px 4px 0;
+  }
+  .cn { font-family: 'Noto Sans SC', sans-serif; font-size: 20px; font-weight: 700; color: var(--text); }
+  .py { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--gold); margin: 4px 0; }
+  .fr { font-size: 14px; color: var(--muted); }
+  .ctx { font-size: 11px; color: var(--accent3); margin-top: 6px; font-family: 'Space Mono', monospace; }
+
+  /* BUTTON */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #ff2d52; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+  h3 { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+  .section-intro { color: var(--muted); font-size: 14px; margin-bottom: 32px; font-family: 'Space Mono', monospace; line-height: 1.7; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  .note {
+    background: rgba(245,158,11,0.06);
+    border: 1px solid rgba(245,158,11,0.2);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--gold);
+    font-family: 'Space Mono', monospace;
+    margin: 16px 0;
+  }
+
+  /* scroll hint */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge"><div class="pulse"></div> PROGRAMME INTENSIF 90 JOURS</div>
+  <h1>GÉNIE<br><span class="red">AI AGENT</span> <span class="pu">ENGINEER</span></h1>
+  <p class="subtitle">// Cible : Ingénieur Full-Stack AI Agent chez 成功易广州 (Guangzhou) · 18-25K RMB/mois</p>
+</header>
+
+<nav class="nav">
+  <div class="nav-tab active" onclick="switchTab('roadmap')">🗺 Roadmap</div>
+  <div class="nav-tab" onclick="switchTab('chinese')">🀄 Chinois</div>
+  <div class="nav-tab" onclick="switchTab('tech')">⚡ Tech Core</div>
+  <div class="nav-tab" onclick="switchTab('agent')">🤖 AI Agents</div>
+  <div class="nav-tab" onclick="switchTab('project')">🏗 Projet Final</div>
+  <div class="nav-tab" onclick="switchTab('quiz')">🎯 Quiz</div>
+</nav>
+
+<main>
+
+<!-- ========== ROADMAP ========== -->
+<div class="section active" id="roadmap">
+  <h2>Plan de Bataille — 90 Jours</h2>
+  <p class="section-intro">
+    // 3 mois. 90 jours. 1 objectif : décrocher ce poste à Guangzhou.<br>
+    // Charge : 4-6h/jour. Discipline militaire. MVP mindset.
+  </p>
+
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-num" style="color:var(--accent)">90</div><div class="stat-label">Jours</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--accent2)">450+</div><div class="stat-label">Heures</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--accent3)">300</div><div class="stat-label">Mots CN</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--gold)">7</div><div class="stat-label">Compétences</div></div>
+    <div class="stat-box"><div class="stat-num" style="color:var(--green)">1</div><div class="stat-label">Projet</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,77,109,0.1);color:var(--accent)">M1</div>
+        <div><div class="card-title">Mois 1 — Fondations</div><div class="card-sub">// Semaines 1-4</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-week">Semaine 1</div>
+          <div class="tl-title">Chinois Urgence + Python Async</div>
+          <ul class="tl-tasks">
+            <li>Tons 1-4 maîtrisés (30 min/jour)</li>
+            <li>100 mots tech CN (营销, 代理, 数据...)</li>
+            <li>Python asyncio, aiohttp, Celery</li>
+            <li>Projet : scraper async avec rate-limiting</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Semaine 2</div>
+          <div class="tl-title">LLM Engineering Basics</div>
+          <ul class="tl-tasks">
+            <li>Anthropic API, Function Calling</li>
+            <li>Prompt Engineering avancé (Chain-of-Thought)</li>
+            <li>100 nouveaux mots CN contexte pro</li>
+            <li>Lire docs officielles EN directement</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Semaine 3</div>
+          <div class="tl-title">RAG System</div>
+          <ul class="tl-tasks">
+            <li>Vector DB : pgvector / Qdrant / Pinecone</li>
+            <li>Chunking strategies, embedding models</li>
+            <li>100 nouveaux mots CN (réunions Feishu)</li>
+            <li>RAG système simple : 10k documents</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week">Semaine 4</div>
+          <div class="tl-title">FastAPI + React Dashboard</div>
+          <ul class="tl-tasks">
+            <li>FastAPI, WebSocket, Pydantic v2</li>
+            <li>React + Next.js + Tailwind (base)</li>
+            <li>Révision chinois : 30 phrases business</li>
+            <li>Mini dashboard avec streaming LLM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">M2</div>
+        <div><div class="card-title">Mois 2 — Agent Engineering</div><div class="card-sub">// Semaines 5-8</div></div>
+      </div>
+      <div class="timeline">
+        <div class="tl-item" style="--dot-color:var(--accent2)">
+          <div class="tl-week" style="color:var(--accent2)">Semaine 5</div>
+          <div class="tl-title">Multi-Agent Orchestration</div>
+          <ul class="tl-tasks">
+            <li>LangGraph : graphes d'agents</li>
+            <li>Claude Agent SDK, tool calling patterns</li>
+            <li>CN : Conversations Feishu simulées</li>
+            <li>Agent chaîné : research → rédaction</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week" style="color:var(--accent2)">Semaine 6</div>
+          <div class="tl-title">Content Marketing Agent</div>
+          <ul class="tl-tasks">
+            <li>Pipeline : insight → contenu → adaption</li>
+            <li>Intégration APIs : Douyin, Xiaohongshu</li>
+            <li>CN : Vocabulaire réseaux sociaux chinois</li>
+            <li>Multi-platform content generator</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week" style="color:var(--accent2)">Semaine 7</div>
+          <div class="tl-title">Ad Marketing Agent</div>
+          <ul class="tl-tasks">
+            <li>Meta Ads API, Google Ads API</li>
+            <li>Attribution modelling, A/B testing</li>
+            <li>CN : Présentation technique en chinois</li>
+            <li>Auto-optimization feedback loop</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-week" style="color:var(--accent2)">Semaine 8</div>
+          <div class="tl-title">RAG Production-Grade</div>
+          <ul class="tl-tasks">
+            <li>100k+ documents, reranking, HyDE</li>
+            <li>Eval framework (RAGAS)</li>
+            <li>CN : Code review en chinois (GitHub)</li>
+            <li>Knowledge base avec Feishu integration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:0">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(6,182,212,0.1);color:var(--accent3)">M3</div>
+      <div><div class="card-title">Mois 3 — Projet Complet + Maîtrise</div><div class="card-sub">// Semaines 9-12 · Construction du projet final + préparation entretien</div></div>
+    </div>
+    <div class="grid-3">
+      <div>
+        <div class="tl-week" style="color:var(--accent3)">Semaine 9</div>
+        <ul class="tl-tasks" style="padding-left:0">
+          <li style="padding-left:16px">Architecture complète du projet</li>
+          <li style="padding-left:16px">Claude Code customs Skills + Hooks</li>
+          <li style="padding-left:16px">Performance monitoring, alerting</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tl-week" style="color:var(--accent3)">Semaine 10</div>
+        <ul class="tl-tasks" style="padding-left:0">
+          <li style="padding-left:16px">Dashboard React complet</li>
+          <li style="padding-left:16px">OpenClaw / multi-agent gateway</li>
+          <li style="padding-left:16px">CN : Entretien technique simulé</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tl-week" style="color:var(--accent3)">Sem. 11-12</div>
+        <ul class="tl-tasks" style="padding-left:0">
+          <li style="padding-left:16px">Blog post technique en anglais</li>
+          <li style="padding-left:16px">Open source + GitHub stars</li>
+          <li style="padding-left:16px">Préparation portfolio + entretien CN</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    ⚡ RÈGLE D'OR : Chaque semaine = 1 deliverable concret sur GitHub. Pas de théorie sans code. Pas de code sans déploiement.
+  </div>
+</div>
+
+<!-- ========== CHINESE ========== -->
+<div class="section" id="chinese">
+  <h2>Chinois Mandarin — Urgence Pro</h2>
+  <p class="section-intro">
+    // Objectif : lire les specs, participer aux standups Feishu, lire le code review.<br>
+    // Pas besoin d'écrire les caractères. Lire + comprendre + répondre à l'oral basique.
+  </p>
+
+  <!-- TONES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(255,77,109,0.1);color:var(--accent)">声</div>
+      <div><div class="card-title">Les 4 Tons — Base Absolue</div><div class="card-sub">// Sans ça, impossible de communiquer</div></div>
+    </div>
+    <div class="tones-grid">
+      <div class="tone-item">
+        <div class="tone-num tone-1">1er —</div>
+        <div class="tone-mark" style="color:#ef4444">mā</div>
+        <div class="tone-desc">Haut et plat. Tenir la note.</div>
+        <div class="tone-desc" style="margin-top:6px;color:#ef4444">妈 = maman</div>
+      </div>
+      <div class="tone-item">
+        <div class="tone-num tone-2">2ème /</div>
+        <div class="tone-mark" style="color:#f59e0b">má</div>
+        <div class="tone-desc">Montant. Question en FR.</div>
+        <div class="tone-desc" style="margin-top:6px;color:#f59e0b">麻 = chanvre</div>
+      </div>
+      <div class="tone-item">
+        <div class="tone-num tone-3">3ème ∨</div>
+        <div class="tone-mark" style="color:#10b981">mǎ</div>
+        <div class="tone-desc">Descend-remonte. Creux.</div>
+        <div class="tone-desc" style="margin-top:6px;color:#10b981">马 = cheval</div>
+      </div>
+      <div class="tone-item">
+        <div class="tone-num tone-4">4ème \</div>
+        <div class="tone-mark" style="color:#6366f1">mà</div>
+        <div class="tone-desc">Court et descendant. Sec.</div>
+        <div class="tone-desc" style="margin-top:6px;color:#6366f1">骂 = injurier</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOCAB TECH -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(6,182,212,0.1);color:var(--accent3)">词</div>
+      <div><div class="card-title">Vocabulaire Tech & Marketing — 60 Mots Essentiels</div><div class="card-sub">// Tous contextualisés au job description</div></div>
+    </div>
+    <div class="char-grid" id="vocab-grid"></div>
+  </div>
+
+  <!-- PHRASES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">句</div>
+      <div><div class="card-title">Phrases de Survie Pro</div><div class="card-sub">// Pour les réunions Feishu, les code reviews, les standups</div></div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">我需要澄清一下需求。</div>
+      <div class="py">Wǒ xūyào chéngqīng yīxià xūqiú.</div>
+      <div class="fr">J'ai besoin de clarifier les requirements.</div>
+      <div class="ctx">// Context pro : quand les specs sont floues → demander avant de coder</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">我正在优化 Agent 的性能。</div>
+      <div class="py">Wǒ zhèngzài yōuhuà Agent de xìngnéng.</div>
+      <div class="fr">Je suis en train d'optimiser les performances de l'Agent.</div>
+      <div class="ctx">// Standup daily : ce que tu fais aujourd'hui</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">这个功能的投入产出比如何？</div>
+      <div class="py">Zhège gōngnéng de tóurù chǎnchū bǐ rúhé?</div>
+      <div class="fr">Quel est le ROI de cette fonctionnalité?</div>
+      <div class="ctx">// Soft skill requis : ROI sensitif. Montre ta maturité produit.</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">我们先做最小可行产品。</div>
+      <div class="py">Wǒmen xiān zuò zuìxiǎo kěxíng chǎnpǐn.</div>
+      <div class="fr">On commence par le MVP.</div>
+      <div class="ctx">// MVP-first mindset : requis explicitement dans la fiche de poste</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">知识库的检索精度需要提升。</div>
+      <div class="py">Zhīshikù de jiǎnsuǒ jīngdù xūyào tíshēng.</div>
+      <div class="fr">La précision de recherche dans la base de connaissances doit être améliorée.</div>
+      <div class="ctx">// Tech : RAG accuracy improvement — sujet direct du job</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">多智能体协同编排是核心挑战。</div>
+      <div class="py">Duō zhìnéngtǐ xiétóng biānpái shì héxīn tiǎozhàn.</div>
+      <div class="fr">L'orchestration multi-agents est le défi central.</div>
+      <div class="ctx">// Architecture : démontre ta compréhension du domaine</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">我用飞书文档记录了技术规范。</div>
+      <div class="py">Wǒ yòng Fēishū wéndàng jìlù le jìshù guīfàn.</div>
+      <div class="fr">J'ai documenté les specs techniques sur Feishu Docs.</div>
+      <div class="ctx">// Soft skill : documentation Feishu requis dans l'offre</div>
+    </div>
+    <div class="sentence-block">
+      <div class="cn">这个 bug 的根本原因是上下文窗口不足。</div>
+      <div class="py">Zhège bug de gēnběn yuányīn shì shàngxiàwén chuāngkǒu bùzú.</div>
+      <div class="fr">La cause racine de ce bug est un context window insuffisant.</div>
+      <div class="ctx">// Debug LLM : context management — compétence clé requise</div>
+    </div>
+  </div>
+
+  <!-- FEISHU VOCAB -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--gold)">飞</div>
+      <div><div class="card-title">Feishu / Lark — L'Outil Central</div><div class="card-sub">// L'entreprise est 100% sur Feishu. Tu dois le maîtriser.</div></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="tone-label">Commandes Feishu essentielles</div>
+        <div class="sentence-block" style="margin-bottom:8px">
+          <div class="cn">飞书文档</div><div class="py">Fēishū wéndàng</div><div class="fr">Feishu Docs (comme Google Docs)</div>
+        </div>
+        <div class="sentence-block" style="margin-bottom:8px">
+          <div class="cn">飞书会议</div><div class="py">Fēishū huìyì</div><div class="fr">Feishu Meeting (vidéo)</div>
+        </div>
+        <div class="sentence-block" style="margin-bottom:8px">
+          <div class="cn">多维表格</div><div class="py">Duōwéi biǎogé</div><div class="fr">Feishu Base (Airtable-like)</div>
+        </div>
+      </div>
+      <div>
+        <div class="tone-label">Expressions Feishu</div>
+        <div class="sentence-block" style="margin-bottom:8px">
+          <div class="cn">@提一下</div><div class="fr">Mentionner quelqu'un (@ping)</div>
+        </div>
+        <div class="sentence-block" style="margin-bottom:8px">
+          <div class="cn">我看下文档</div><div class="py">Wǒ kàn xià wéndàng</div><div class="fr">Je regarde le doc</div>
+        </div>
+        <div class="sentence-block" style="margin-bottom:8px">
+          <div class="cn">已完成 ✅</div><div class="fr">Terminé / Done</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== TECH ========== -->
+<div class="section" id="tech">
+  <h2>Tech Core — Cours Accéléré</h2>
+  <p class="section-intro">
+    // Tout ce qu'il faut maîtriser pour passer l'entretien technique.<br>
+    // Python async · API Design · RAG · LLM Engineering · React/Next.js
+  </p>
+
+  <!-- PYTHON ASYNC -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(255,77,109,0.1);color:var(--accent)">🐍</div>
+      <div><div class="card-title">Python Async — Le Must</div><div class="card-sub">// asyncio · aiohttp · Celery · Message Queues</div></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="tone-label">Pourquoi c'est critique</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:16px">
+          Les agents LLM font des appels API constants (Anthropic, Google Ads, Douyin...). Sans async, tout bloque. Avec async, 100 agents tournent en parallèle.
+        </p>
+        <div class="code-block">
+<span class="c-cm"># Pattern de base : Agent async</span>
+<span class="c-kw">import</span> asyncio
+<span class="c-kw">from</span> anthropic <span class="c-kw">import</span> AsyncAnthropic
+
+<span class="c-kw">async def</span> <span class="c-fn">run_agent</span>(task: str) -> str:
+    client = AsyncAnthropic()
+    
+    <span class="c-cm"># Streaming response</span>
+    <span class="c-kw">async with</span> client.messages.stream(
+        model=<span class="c-str">"claude-sonnet-4-20250514"</span>,
+        max_tokens=<span class="c-num">1024</span>,
+        messages=[{<span class="c-str">"role"</span>: <span class="c-str">"user"</span>, <span class="c-str">"content"</span>: task}]
+    ) <span class="c-kw">as</span> stream:
+        <span class="c-kw">return await</span> stream.get_final_text()
+
+<span class="c-cm"># Run multiple agents in parallel</span>
+<span class="c-kw">async def</span> <span class="c-fn">multi_agent_run</span>(tasks: list):
+    results = <span class="c-kw">await</span> asyncio.gather(
+        *[run_agent(t) <span class="c-kw">for</span> t <span class="c-kw">in</span> tasks],
+        return_exceptions=<span class="c-num">True</span>
+    )
+    <span class="c-kw">return</span> results
+        </div>
+      </div>
+      <div>
+        <div class="tone-label">Celery — Tasks distribuées</div>
+        <div class="code-block">
+<span class="c-kw">from</span> celery <span class="c-kw">import</span> Celery
+<span class="c-kw">from</span> celery.schedules <span class="c-kw">import</span> crontab
+
+app = Celery(<span class="c-str">'marketing_agents'</span>,
+    broker=<span class="c-str">'redis://localhost:6379'</span>,
+    backend=<span class="c-str">'redis://localhost:6379'</span>)
+
+<span class="c-cm"># Task : générer contenu quotidien</span>
+<span class="c-kw">@app.task</span>(bind=<span class="c-num">True</span>, max_retries=<span class="c-num">3</span>)
+<span class="c-kw">def</span> <span class="c-fn">generate_daily_content</span>(self, platform: str):
+    <span class="c-kw">try</span>:
+        <span class="c-kw">return</span> content_agent.run(platform)
+    <span class="c-kw">except</span> Exception <span class="c-kw">as</span> exc:
+        <span class="c-kw">raise</span> self.retry(exc=exc, countdown=<span class="c-num">60</span>)
+
+<span class="c-cm"># Schedule : chaque jour à 8h</span>
+app.conf.beat_schedule = {
+    <span class="c-str">'daily-content'</span>: {
+        <span class="c-str">'task'</span>: <span class="c-str">'generate_daily_content'</span>,
+        <span class="c-str">'schedule'</span>: crontab(hour=<span class="c-num">8</span>, minute=<span class="c-num">0</span>),
+    }
+}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RAG -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(6,182,212,0.1);color:var(--accent3)">🔍</div>
+      <div><div class="card-title">RAG — Retrieval Augmented Generation</div><div class="card-sub">// Production-grade : 100k+ docs · Reranking · HyDE · RAGAS eval</div></div>
+    </div>
+    <div class="code-block">
+<span class="c-cm"># Architecture RAG Production (simplifié)</span>
+<span class="c-kw">from</span> qdrant_client <span class="c-kw">import</span> QdrantClient
+<span class="c-kw">from</span> sentence_transformers <span class="c-kw">import</span> SentenceTransformer
+<span class="c-kw">import</span> cohere
+
+<span class="c-kw">class</span> <span class="c-cls">MarketingRAG</span>:
+    <span class="c-kw">def</span> <span class="c-fn">__init__</span>(self):
+        self.embedder = SentenceTransformer(<span class="c-str">'BAAI/bge-m3'</span>)  <span class="c-cm"># multilingual</span>
+        self.qdrant = QdrantClient(<span class="c-str">"localhost"</span>, port=<span class="c-num">6333</span>)
+        self.reranker = cohere.Client()  <span class="c-cm"># reranking pour précision</span>
+    
+    <span class="c-kw">async def</span> <span class="c-fn">retrieve</span>(self, query: str, top_k: <span class="c-num">int</span> = <span class="c-num">20</span>) -> list:
+        <span class="c-cm"># 1. HyDE : générer un doc hypothétique pour améliorer le recall</span>
+        hypothetical = <span class="c-kw">await</span> self._generate_hypothetical(query)
+        
+        <span class="c-cm"># 2. Embed query + hypothetical</span>
+        q_vec = self.embedder.encode(hypothetical)
+        
+        <span class="c-cm"># 3. Vector search</span>
+        hits = self.qdrant.search(
+            collection_name=<span class="c-str">"marketing_knowledge"</span>,
+            query_vector=q_vec,
+            limit=top_k
+        )
+        
+        <span class="c-cm"># 4. Rerank pour précision maximale</span>
+        reranked = self.reranker.rerank(
+            query=query,
+            documents=[h.payload[<span class="c-str">'text'</span>] <span class="c-kw">for</span> h <span class="c-kw">in</span> hits],
+            top_n=<span class="c-num">5</span>
+        )
+        <span class="c-kw">return</span> reranked.results
+    </div>
+    <div class="note">
+      🎯 RAGAS : framework d'évaluation RAG. Métriques clés : faithfulness, answer_relevancy, context_recall. Indispensable en prod.
+    </div>
+  </div>
+
+  <!-- FASTAPI -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">⚡</div>
+      <div><div class="card-title">FastAPI — API Design Propre</div><div class="card-sub">// WebSocket streaming · Pydantic v2 · Monitoring</div></div>
+    </div>
+    <div class="code-block">
+<span class="c-kw">from</span> fastapi <span class="c-kw">import</span> FastAPI, WebSocket
+<span class="c-kw">from</span> pydantic <span class="c-kw">import</span> BaseModel, Field
+<span class="c-kw">import</span> prometheus_client <span class="c-kw">as</span> prom
+
+app = FastAPI(title=<span class="c-str">"Marketing Agent API"</span>)
+
+<span class="c-cm"># Métriques Prometheus</span>
+AGENT_RUNS = prom.Counter(<span class="c-str">'agent_runs_total'</span>, <span class="c-str">'Total agent executions'</span>)
+LATENCY = prom.Histogram(<span class="c-str">'agent_latency_seconds'</span>, <span class="c-str">'Agent latency'</span>)
+
+<span class="c-kw">class</span> <span class="c-cls">ContentRequest</span>(BaseModel):
+    platform: str = Field(..., description=<span class="c-str">"douyin|xiaohongshu|tiktok"</span>)
+    topic: str = Field(..., min_length=<span class="c-num">5</span>)
+    language: str = <span class="c-str">"zh"</span>
+
+<span class="c-cm"># WebSocket pour streaming temps réel</span>
+<span class="c-kw">@app.websocket</span>(<span class="c-str">"/ws/generate"</span>)
+<span class="c-kw">async def</span> <span class="c-fn">stream_content</span>(ws: WebSocket):
+    <span class="c-kw">await</span> ws.accept()
+    data = <span class="c-kw">await</span> ws.receive_json()
+    
+    <span class="c-kw">async for</span> chunk <span class="c-kw">in</span> content_agent.stream(data[<span class="c-str">'prompt'</span>]):
+        <span class="c-kw">await</span> ws.send_text(chunk)
+    
+    <span class="c-kw">await</span> ws.send_json({<span class="c-str">"status"</span>: <span class="c-str">"done"</span>})
+    AGENT_RUNS.inc()
+    </div>
+  </div>
+
+  <!-- SKILLS MATRIX -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--gold)">📊</div>
+      <div><div class="card-title">Matrice de Compétences — Progression</div><div class="card-sub">// Ce que l'entreprise exige vs ton niveau cible</div></div>
+    </div>
+    <div id="skills-matrix"></div>
+  </div>
+</div>
+
+<!-- ========== AGENT ========== -->
+<div class="section" id="agent">
+  <h2>AI Agents — L'Essentiel</h2>
+  <p class="section-intro">
+    // LangGraph · Claude Agent SDK · Multi-Agent Orchestration<br>
+    // Prompt Engineering · Function Calling · Context Management · Eval
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(6,182,212,0.1);color:var(--accent3)">🔗</div>
+        <div><div class="card-title">LangGraph — Agents Stateful</div><div class="card-sub">// Graphes d'état pour agents complexes</div></div>
+      </div>
+      <div class="code-block">
+<span class="c-kw">from</span> langgraph.graph <span class="c-kw">import</span> StateGraph, END
+<span class="c-kw">from</span> typing <span class="c-kw">import</span> TypedDict
+
+<span class="c-kw">class</span> <span class="c-cls">AgentState</span>(TypedDict):
+    messages: list
+    platform: str
+    content_draft: str
+    approved: bool
+
+<span class="c-cm"># Nœuds du graphe</span>
+<span class="c-kw">def</span> <span class="c-fn">research_node</span>(state: AgentState):
+    <span class="c-cm"># Recherche tendances + insights</span>
+    insights = trend_tool.run(state[<span class="c-str">"platform"</span>])
+    <span class="c-kw">return</span> {<span class="c-str">"messages"</span>: state[<span class="c-str">"messages"</span>] + [insights]}
+
+<span class="c-kw">def</span> <span class="c-fn">write_node</span>(state: AgentState):
+    draft = llm.invoke(state[<span class="c-str">"messages"</span>])
+    <span class="c-kw">return</span> {<span class="c-str">"content_draft"</span>: draft.content}
+
+<span class="c-kw">def</span> <span class="c-fn">review_node</span>(state: AgentState):
+    score = quality_checker(state[<span class="c-str">"content_draft"</span>])
+    <span class="c-kw">return</span> {<span class="c-str">"approved"</span>: score > <span class="c-num">0.8</span>}
+
+<span class="c-cm"># Construction du graphe</span>
+graph = StateGraph(AgentState)
+graph.add_node(<span class="c-str">"research"</span>, research_node)
+graph.add_node(<span class="c-str">"write"</span>, write_node)
+graph.add_node(<span class="c-str">"review"</span>, review_node)
+
+graph.add_edge(<span class="c-str">"research"</span>, <span class="c-str">"write"</span>)
+graph.add_conditional_edges(<span class="c-str">"review"</span>, 
+    <span class="c-kw">lambda</span> s: END <span class="c-kw">if</span> s[<span class="c-str">"approved"</span>] <span class="c-kw">else</span> <span class="c-str">"write"</span>)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:rgba(255,77,109,0.1);color:var(--accent)">🛠</div>
+        <div><div class="card-title">Function Calling — Tool Use</div><div class="card-sub">// Claude Agent SDK patterns</div></div>
+      </div>
+      <div class="code-block">
+<span class="c-kw">import</span> anthropic
+
+tools = [
+    {
+        <span class="c-str">"name"</span>: <span class="c-str">"get_platform_trends"</span>,
+        <span class="c-str">"description"</span>: <span class="c-str">"Get trending topics for a platform"</span>,
+        <span class="c-str">"input_schema"</span>: {
+            <span class="c-str">"type"</span>: <span class="c-str">"object"</span>,
+            <span class="c-str">"properties"</span>: {
+                <span class="c-str">"platform"</span>: {<span class="c-str">"type"</span>: <span class="c-str">"string"</span>,
+                    <span class="c-str">"enum"</span>: [<span class="c-str">"douyin"</span>,<span class="c-str">"xiaohongshu"</span>,<span class="c-str">"tiktok"</span>]},
+                <span class="c-str">"limit"</span>: {<span class="c-str">"type"</span>: <span class="c-str">"integer"</span>, <span class="c-str">"default"</span>: <span class="c-num">10</span>}
+            },
+            <span class="c-str">"required"</span>: [<span class="c-str">"platform"</span>]
+        }
+    }
+]
+
+<span class="c-cm"># Agentic loop</span>
+<span class="c-kw">def</span> <span class="c-fn">agent_loop</span>(messages: list):
+    <span class="c-kw">while</span> <span class="c-num">True</span>:
+        response = client.messages.create(
+            model=<span class="c-str">"claude-sonnet-4-20250514"</span>,
+            tools=tools, messages=messages)
+        
+        <span class="c-kw">if</span> response.stop_reason == <span class="c-str">"end_turn"</span>:
+            <span class="c-kw">break</span>
+        
+        <span class="c-cm"># Execute tool calls</span>
+        tool_results = execute_tools(response.content)
+        messages += [
+            {<span class="c-str">"role"</span>: <span class="c-str">"assistant"</span>, <span class="c-str">"content"</span>: response.content},
+            {<span class="c-str">"role"</span>: <span class="c-str">"user"</span>, <span class="c-str">"content"</span>: tool_results}
+        ]
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMPT ENGINEERING -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">📝</div>
+      <div><div class="card-title">Prompt Engineering — Patterns Avancés</div><div class="card-sub">// Chain-of-Thought · Few-shot · Structured Output · Self-consistency</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="arch-box">
+        <div class="arch-label">Chain-of-Thought</div>
+        <div class="arch-name">Raisonnement étape par étape</div>
+        <div class="arch-desc" style="margin:8px 0">Demander "réfléchis étape par étape" avant la réponse. +40% de précision sur les tâches complexes.</div>
+        <code style="font-size:11px;color:var(--accent3);font-family:'Space Mono',monospace">"Think step by step before answering..."</code>
+      </div>
+      <div class="arch-box">
+        <div class="arch-label">Structured Output</div>
+        <div class="arch-name">JSON systématique</div>
+        <div class="arch-desc" style="margin:8px 0">Toujours spécifier le format exact en sortie. Utiliser XML tags pour délimiter les sections.</div>
+        <code style="font-size:11px;color:var(--accent3);font-family:'Space Mono',monospace">"Respond in JSON: {title, body, hashtags}"</code>
+      </div>
+      <div class="arch-box">
+        <div class="arch-label">Context Management</div>
+        <div class="arch-name">Fenêtre de contexte</div>
+        <div class="arch-desc" style="margin:8px 0">Compresser le contexte historique. Utiliser summarization. Gérer les 200k tokens de Claude.</div>
+        <code style="font-size:11px;color:var(--accent3);font-family:'Space Mono',monospace">summarize → compress → inject</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVAL -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)">📈</div>
+      <div><div class="card-title">Evaluation — LLM-as-Judge</div><div class="card-sub">// Sans eval, pas de prod. C'est une compétence rare et valorisée.</div></div>
+    </div>
+    <div class="code-block">
+<span class="c-cm"># LLM-as-Judge : évaluer la qualité du contenu généré</span>
+EVAL_PROMPT = <span class="c-str">"""
+Évalue ce contenu marketing sur une échelle 0-10 :
+&lt;content&gt;{content}&lt;/content&gt;
+
+Critères :
+- Engagement potentiel (0-3)
+- Pertinence plateforme {platform} (0-3)  
+- Qualité linguistique (0-2)
+- Call-to-action (0-2)
+
+Réponds en JSON : {{"score": X, "feedback": "...", "improvements": [...]}}
+"""</span>
+
+<span class="c-kw">async def</span> <span class="c-fn">eval_content</span>(content: str, platform: str) -> dict:
+    response = <span class="c-kw">await</span> client.messages.create(
+        model=<span class="c-str">"claude-haiku-4-5-20251001"</span>,  <span class="c-cm"># Haiku pour l'eval (moins cher)</span>
+        messages=[{<span class="c-str">"role"</span>: <span class="c-str">"user"</span>, <span class="c-str">"content"</span>: EVAL_PROMPT.format(
+            content=content, platform=platform)}]
+    )
+    <span class="c-kw">import</span> json
+    <span class="c-kw">return</span> json.loads(response.content[<span class="c-num">0</span>].text)
+    </div>
+  </div>
+</div>
+
+<!-- ========== PROJECT ========== -->
+<div class="section" id="project">
+  <h2>Projet Final — MarketingOS Agent Platform</h2>
+  <p class="section-intro">
+    // Le projet qui intègre TOUTES les compétences du job.<br>
+    // À déployer sur GitHub en open source. C'est ton portfolio. Ton passeport.
+  </p>
+
+  <div class="note">
+    🎯 OBJECTIF : Construire une mini-version de ce que 成功易 veut faire. Montrer que tu comprends leur vision ET que tu peux l'exécuter.
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">🏗</div>
+      <div><div class="card-title">Architecture — MarketingOS</div><div class="card-sub">// Multi-agent · RAG · Full-stack · Production-ready</div></div>
+    </div>
+
+    <div class="arch-box" style="border-left: 3px solid var(--accent)">
+      <div class="arch-label">LAYER 1 — Frontend</div>
+      <div class="arch-name">Dashboard React / Next.js</div>
+      <div class="arch-desc">Interface de contrôle des agents. Streaming temps réel. Éditeur de contenu. Analytics. Tailwind CSS.</div>
+      <div style="margin-top:10px">
+        <span class="tag tag-cyan">Next.js 14</span>
+        <span class="tag tag-cyan">Tailwind CSS</span>
+        <span class="tag tag-cyan">WebSocket</span>
+        <span class="tag tag-cyan">Recharts</span>
+        <span class="tag tag-purple">TypeScript</span>
+      </div>
+    </div>
+
+    <div class="arch-box" style="border-left: 3px solid var(--accent2)">
+      <div class="arch-label">LAYER 2 — API Gateway</div>
+      <div class="arch-name">FastAPI + Celery + Redis</div>
+      <div class="arch-desc">REST + WebSocket API. Queue de tâches async. Rate limiting. Auth JWT. Monitoring Prometheus/Grafana.</div>
+      <div style="margin-top:10px">
+        <span class="tag tag-purple">FastAPI</span>
+        <span class="tag tag-purple">Celery</span>
+        <span class="tag tag-purple">Redis</span>
+        <span class="tag tag-purple">JWT</span>
+        <span class="tag tag-gold">Prometheus</span>
+      </div>
+    </div>
+
+    <div class="arch-box" style="border-left: 3px solid var(--accent3)">
+      <div class="arch-label">LAYER 3 — Agent Orchestration</div>
+      <div class="arch-name">LangGraph + Claude Agent SDK</div>
+      <div class="arch-desc">2 pipelines : Content Agent (insight→write→publish) + Ad Agent (audience→creative→optimize). Multi-agent avec handoffs.</div>
+      <div style="margin-top:10px">
+        <span class="tag tag-cyan">LangGraph</span>
+        <span class="tag tag-cyan">Claude SDK</span>
+        <span class="tag tag-cyan">Tool Calling</span>
+        <span class="tag tag-red">Content Pipeline</span>
+        <span class="tag tag-red">Ad Pipeline</span>
+      </div>
+    </div>
+
+    <div class="arch-box" style="border-left: 3px solid var(--gold)">
+      <div class="arch-label">LAYER 4 — Knowledge & Data</div>
+      <div class="arch-name">RAG System + PostgreSQL + Qdrant</div>
+      <div class="arch-desc">Base de connaissances marketing (10k+ docs). Vector search. Reranking. PostgreSQL pour les données structurées. Feishu sync.</div>
+      <div style="margin-top:10px">
+        <span class="tag tag-gold">Qdrant</span>
+        <span class="tag tag-gold">PostgreSQL</span>
+        <span class="tag tag-gold">BGE-M3</span>
+        <span class="tag tag-gold">Cohere Rerank</span>
+        <span class="tag tag-green">Feishu API</span>
+      </div>
+    </div>
+
+    <div class="arch-box" style="border-left: 3px solid var(--green)">
+      <div class="arch-label">LAYER 5 — Platform Integrations</div>
+      <div class="arch-name">APIs Externes</div>
+      <div class="arch-desc">Simulées/mockées pour le portfolio. Montre la connaissance des APIs sans avoir les credentials réels.</div>
+      <div style="margin-top:10px">
+        <span class="tag tag-green">Douyin API</span>
+        <span class="tag tag-green">Xiaohongshu</span>
+        <span class="tag tag-green">Meta Ads</span>
+        <span class="tag tag-green">Google Ads</span>
+        <span class="tag tag-green">TikTok Ads</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELIVERABLES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)">✅</div>
+      <div><div class="card-title">Livrables Semaine par Semaine</div><div class="card-sub">// Chaque semaine = un commit significatif sur GitHub</div></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="skill-row">
+          <div><div class="skill-name">S9 : Architecture + RAG de base</div><div class="skill-sub">// Schema DB · Vector store · FastAPI skeleton</div></div>
+          <span class="tag tag-cyan">W9</span>
+        </div>
+        <div class="skill-row">
+          <div><div class="skill-name">S10 : Content Agent complet</div><div class="skill-sub">// LangGraph pipeline · 3 plateformes · eval</div></div>
+          <span class="tag tag-purple">W10</span>
+        </div>
+        <div class="skill-row">
+          <div><div class="skill-name">S11 : Ad Agent + Dashboard</div><div class="skill-sub">// React UI · WebSocket streaming · charts</div></div>
+          <span class="tag tag-red">W11</span>
+        </div>
+        <div class="skill-row">
+          <div><div class="skill-name">S12 : Polish + Blog + Open Source</div><div class="skill-sub">// README · Tests · Article Medium/GitHub</div></div>
+          <span class="tag tag-gold">W12</span>
+        </div>
+      </div>
+      <div class="code-block" style="font-size:11px">
+<span class="c-cm"># Structure du repo GitHub</span>
+marketingos/
+├── frontend/          <span class="c-cm"># Next.js dashboard</span>
+│   ├── app/
+│   ├── components/
+│   └── lib/
+├── backend/           <span class="c-cm"># FastAPI</span>
+│   ├── api/
+│   ├── agents/        <span class="c-cm"># LangGraph</span>
+│   ├── rag/           <span class="c-cm"># Knowledge base</span>
+│   ├── tasks/         <span class="c-cm"># Celery</span>
+│   └── core/
+├── evals/             <span class="c-cm"># RAGAS evaluations</span>
+├── docs/              <span class="c-cm"># Architecture docs</span>
+├── docker-compose.yml
+└── README.md          <span class="c-cm"># ← Carte de visite</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QNT QUOTAS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(255,77,109,0.1);color:var(--accent)">⚡</div>
+      <div><div class="card-title">Quotas Journaliers (QNT)</div><div class="card-sub">// Discipline quantitative. Ce qui se mesure se réalise.</div></div>
+    </div>
+    <div class="grid-3">
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent)">20</div>
+        <div class="stat-label">Mots CN / jour</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">600 mots en 30 jours. Anki ou Duolingo.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent3)">1</div>
+        <div class="stat-label">Module tech / jour</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">1 concept = 1 snippet de code testé.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--gold)">2h</div>
+        <div class="stat-label">Code / jour minimum</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Le projet avance chaque jour. Pas d'excuse.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--green)">1</div>
+        <div class="stat-label">GitHub commit / jour</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Green squares = preuve de travail.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent2)">30</div>
+        <div class="stat-label">Phrases CN / semaine</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">Pratique orale : enregistre-toi.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="color:var(--accent)">1</div>
+        <div class="stat-label">Article lu EN / jour</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:8px">HuggingFace, Anthropic blog, arXiv.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== QUIZ ========== -->
+<div class="section" id="quiz">
+  <h2>Quiz — Test-toi</h2>
+  <p class="section-intro">// Simule l'entretien technique. 15 questions couvrant tous les domaines du job.</p>
+
+  <div id="quiz-container"></div>
+  <button class="btn btn-primary" onclick="nextQuestion()" id="next-btn" style="display:none;margin-top:16px">Question Suivante →</button>
+  <button class="btn btn-ghost" onclick="resetQuiz()" id="reset-btn" style="display:none;margin-top:16px;margin-left:10px">🔄 Recommencer</button>
+
+  <div id="score-display" style="display:none" class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--gold)">🏆</div>
+      <div><div class="card-title">Résultat Final</div></div>
+    </div>
+    <div id="score-text"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ===== VOCAB DATA =====
+const vocab = [
+  { hanzi: '营销', pinyin: 'yíngxiāo', meaning: 'Marketing', ctx: 'Job title domain' },
+  { hanzi: '代理', pinyin: 'dàilǐ', meaning: 'Agent / proxy', ctx: 'AI Agent = AI代理' },
+  { hanzi: '智能体', pinyin: 'zhìnéngtǐ', meaning: 'Agent (IA)', ctx: 'Multi-Agent = 多智能体' },
+  { hanzi: '数据', pinyin: 'shùjù', meaning: 'Données / Data', ctx: 'Data pipeline' },
+  { hanzi: '平台', pinyin: 'píngtái', meaning: 'Plateforme', ctx: 'Platform integration' },
+  { hanzi: '内容', pinyin: 'nèiróng', meaning: 'Contenu / Content', ctx: 'Content marketing' },
+  { hanzi: '优化', pinyin: 'yōuhuà', meaning: 'Optimiser', ctx: 'Auto-optimization' },
+  { hanzi: '广告', pinyin: 'guǎnggào', meaning: 'Publicité / Ad', ctx: 'Ad marketing agent' },
+  { hanzi: '知识库', pinyin: 'zhīshikù', meaning: 'Base de connaissances', ctx: 'RAG knowledge base' },
+  { hanzi: '编排', pinyin: 'biānpái', meaning: 'Orchestration', ctx: 'Agent orchestration' },
+  { hanzi: '架构', pinyin: 'jiàgòu', meaning: 'Architecture', ctx: 'System architecture' },
+  { hanzi: '性能', pinyin: 'xìngnéng', meaning: 'Performance', ctx: 'Perf optimization' },
+  { hanzi: '投放', pinyin: 'tóufàng', meaning: 'Diffuser / lancer', ctx: 'Ad campaign launch' },
+  { hanzi: '归因', pinyin: 'guīyīn', meaning: 'Attribution', ctx: 'Post-campaign attribution' },
+  { hanzi: '洞察', pinyin: 'dòngchá', meaning: 'Insight', ctx: 'Audience insights' },
+  { hanzi: '受众', pinyin: 'shòuzhòng', meaning: 'Audience cible', ctx: 'Target audience' },
+  { hanzi: '创意', pinyin: 'chuàngyì', meaning: 'Créatif / Creative', ctx: 'Ad creative generation' },
+  { hanzi: '落地页', pinyin: 'luòdìyè', meaning: 'Landing page', ctx: 'Auto landing page gen' },
+  { hanzi: '分发', pinyin: 'fēnfā', meaning: 'Distribution', ctx: 'Content distribution' },
+  { hanzi: '回流', pinyin: 'huíliú', meaning: 'Retour données', ctx: 'Data feedback loop' },
+  { hanzi: '工程师', pinyin: 'gōngchéngshī', meaning: 'Ingénieur', ctx: 'Job title' },
+  { hanzi: '全栈', pinyin: 'quánzhàn', meaning: 'Full-stack', ctx: 'Full-stack engineer' },
+  { hanzi: '开发', pinyin: 'kāifā', meaning: 'Développement', ctx: 'Software development' },
+  { hanzi: '部署', pinyin: 'bùshǔ', meaning: 'Déploiement', ctx: 'Production deploy' },
+  { hanzi: '接口', pinyin: 'jiēkǒu', meaning: 'Interface / API', ctx: 'API design' },
+  { hanzi: '异步', pinyin: 'yìbù', meaning: 'Asynchrone', ctx: 'Async programming' },
+  { hanzi: '并发', pinyin: 'bìngfā', meaning: 'Concurrence', ctx: 'Concurrent execution' },
+  { hanzi: '调度', pinyin: 'diàodù', meaning: 'Scheduler', ctx: 'Task scheduling' },
+  { hanzi: '监控', pinyin: 'jiānkòng', meaning: 'Monitoring', ctx: 'System monitoring' },
+  { hanzi: '规范', pinyin: 'guīfàn', meaning: 'Standard / spec', ctx: 'Tech standards' },
+  { hanzi: '需求', pinyin: 'xūqiú', meaning: 'Besoin / requirement', ctx: 'Feature requirements' },
+  { hanzi: '产品', pinyin: 'chǎnpǐn', meaning: 'Produit', ctx: 'Product development' },
+  { hanzi: '投入产出', pinyin: 'tóurù chǎnchū', meaning: 'ROI', ctx: 'ROI = 投入产出比' },
+  { hanzi: '飞书', pinyin: 'Fēishū', meaning: 'Feishu / Lark', ctx: 'Company\'s main tool' },
+  { hanzi: '文档', pinyin: 'wéndàng', meaning: 'Document', ctx: 'Feishu documentation' },
+  { hanzi: '协作', pinyin: 'xiézuò', meaning: 'Collaboration', ctx: 'Team collaboration' },
+  { hanzi: '抖音', pinyin: 'Dǒuyīn', meaning: 'Douyin (TikTok CN)', ctx: 'Target platform' },
+  { hanzi: '小红书', pinyin: 'Xiǎohóngshū', meaning: 'Xiaohongshu (RED)', ctx: 'Target platform' },
+  { hanzi: '视频号', pinyin: 'Shìpínnhào', meaning: 'WeChat Video', ctx: 'Target platform' },
+  { hanzi: '选题', pinyin: 'xuǎntí', meaning: 'Choix de sujet', ctx: 'Topic selection AI' },
+  { hanzi: '本科', pinyin: 'běnkē', meaning: 'Licence universitaire', ctx: 'Diplôme requis' },
+  { hanzi: '广州', pinyin: 'Guǎngzhōu', meaning: 'Guangzhou', ctx: 'Ville du poste' },
+  { hanzi: '薪资', pinyin: 'xīnzī', meaning: 'Salaire', ctx: '18-25K RMB/mois' },
+  { hanzi: '融资', pinyin: 'róngzī', meaning: 'Financement', ctx: '不需要融资 = bootstrapped' },
+  { hanzi: '链路', pinyin: 'liànlù', meaning: 'Pipeline / chaîne', ctx: 'Full marketing pipeline' },
+];
+
+function renderVocab() {
+  const grid = document.getElementById('vocab-grid');
+  grid.innerHTML = vocab.map(w => `
+    <div class="char-card" title="Cliquer pour entendre">
+      <div class="hanzi">${w.hanzi}</div>
+      <div class="pinyin">${w.pinyin}</div>
+      <div class="meaning">${w.meaning}</div>
+      <div class="tech-context">${w.ctx}</div>
+    </div>
+  `).join('');
+}
+
+// ===== SKILLS MATRIX =====
+const skills = [
+  { name: 'Python Async/Concurrent', sub: 'asyncio · Celery · Redis', bar: 90, color: '#ff4d6d', week: 'S1-2' },
+  { name: 'LLM Engineering', sub: 'Prompting · Function Calling · Context', bar: 85, color: '#7c3aed', week: 'S2-3' },
+  { name: 'RAG System', sub: 'Vector DB · Reranking · Eval', bar: 80, color: '#06b6d4', week: 'S3,8' },
+  { name: 'Agent Orchestration', sub: 'LangGraph · Claude SDK · Multi-agent', bar: 85, color: '#f59e0b', week: 'S5-6' },
+  { name: 'Backend API', sub: 'FastAPI · DB · Monitoring', bar: 80, color: '#10b981', week: 'S4' },
+  { name: 'Frontend React/Next.js', sub: 'Dashboard · Tailwind · Streaming', bar: 70, color: '#6366f1', week: 'S4,11' },
+  { name: 'Chinois Professionnel', sub: 'Tech vocab · Feishu · Oral basique', bar: 60, color: '#ec4899', week: 'S1-12' },
+];
+
+function renderSkills() {
+  const el = document.getElementById('skills-matrix');
+  if (!el) return;
+  el.innerHTML = skills.map(s => `
+    <div class="skill-row">
+      <div class="skill-name">${s.name}<div class="skill-sub">${s.sub}</div></div>
+      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0%;background:${s.color}" data-width="${s.bar}%"></div></div>
+      <div style="font-size:11px;color:${s.color};font-family:'Space Mono',monospace;width:40px">${s.bar}%</div>
+      <div class="skill-week">${s.week}</div>
+    </div>
+  `).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.skill-bar').forEach(b => {
+      b.style.width = b.dataset.width;
+    });
+  }, 300);
+}
+
+// ===== QUIZ DATA =====
+const questions = [
+  {
+    q: "En chinois, comment dit-on 'Agent IA' ?",
+    opts: ['人工智能', '智能体', '代码', '平台'],
+    correct: 1,
+    explain: "智能体 (zhìnéngtǐ) = Agent IA. 人工智能 = Intelligence artificielle en général."
+  },
+  {
+    q: "Pour un agent LLM qui appelle 50 APIs en parallèle, quel pattern Python utilises-tu ?",
+    opts: ['threading.Thread', 'asyncio.gather()', 'multiprocessing.Pool', 'time.sleep()'],
+    correct: 1,
+    explain: "asyncio.gather() permet d'exécuter des coroutines en parallèle sans bloquer. Parfait pour les I/O bound tasks comme les appels API."
+  },
+  {
+    q: "HyDE (Hypothetical Document Embeddings) sert à :",
+    opts: ['Réduire le coût des embeddings', 'Améliorer le recall en RAG', 'Compresser le context window', 'Evaluer la qualité du LLM'],
+    correct: 1,
+    explain: "HyDE génère un document hypothétique depuis la query, puis embed CE document. Améliore le recall car l'espace sémantique est mieux aligné."
+  },
+  {
+    q: "La phrase 我需要澄清一下需求 signifie :",
+    opts: ["Je vais commencer à coder", "J'ai besoin de clarifier les requirements", "Le code est prêt", "Je ne comprends pas"],
+    correct: 1,
+    explain: "澄清 = clarifier, 需求 = requirements/besoins. Phrase clé pour le soft skill 'poser des questions avant de coder'."
+  },
+  {
+    q: "Dans LangGraph, un 'conditional edge' permet de :",
+    opts: ['Connecter deux agents', 'Router vers différents nœuds selon une condition', 'Arrêter le graphe', 'Logger les résultats'],
+    correct: 1,
+    explain: "add_conditional_edges() permet de brancher le flow selon l'état. Ex: si approved → END, sinon → rewrite."
+  },
+  {
+    q: "RAGAS évalue un système RAG sur quelle métrique principale ?",
+    opts: ['Latence', 'Faithfulness', 'Nombre de tokens', 'Coût API'],
+    correct: 1,
+    explain: "Faithfulness mesure si la réponse est fidèle aux documents récupérés. Aussi : answer_relevancy, context_recall."
+  },
+  {
+    q: "飞书 se prononce :",
+    opts: ['Fèishū', 'Fēishū', 'Féishú', 'Feishu'],
+    correct: 1,
+    explain: "飞 = fēi (1er ton, plat et haut). 书 = shū (1er ton). 飞书 = Feishu, l'app de collaboration de ByteDance."
+  },
+  {
+    q: "Pour la gestion du context window dans un agent long terme, quelle stratégie ?",
+    opts: ['Tout garder', 'Résumer + compresser le contexte ancien', 'Redémarrer le contexte', 'Augmenter max_tokens'],
+    correct: 1,
+    explain: "Rolling summary : résumer les tours précédents en un bloc condensé. Garde les informations clés sans exploser le context window."
+  },
+  {
+    q: "Quelle DB vecteur est mentionnée dans les tech du job description ?",
+    opts: ['Pinecone', 'Weaviate', 'Qdrant', 'Milvus'],
+    correct: 2,
+    explain: "Qdrant est une option solide, open-source, Rust-based. Pinecone est cloud-only. Les deux sont valides pour ce rôle."
+  },
+  {
+    q: "MVP mindset signifie :",
+    opts: ['Most Valuable Player', 'Faire tout parfaitement', 'Minimum Viable Product : livrer vite, itérer', 'Maximum Value Proposition'],
+    correct: 2,
+    explain: "Le job exige explicitement 'MVP优先思维'. Livrer quelque chose qui fonctionne d'abord, puis améliorer. Anti-over-engineering."
+  },
+  {
+    q: "投入产出比 (tóurù chǎnchū bǐ) signifie :",
+    opts: ['Taux de conversion', 'ROI (Return on Investment)', 'Budget publicitaire', 'Coût par acquisition'],
+    correct: 1,
+    explain: "投入 = input/investissement, 产出 = output/résultat, 比 = ratio. ROI = 投入产出比. Compétence soft requise dans l'offre."
+  },
+  {
+    q: "Claude Code custom Skills sont utilisés pour :",
+    opts: ['Débugger Python', 'Étendre les capacités de Claude Code avec des workflows custom', 'Générer des images', 'Tester des APIs'],
+    correct: 1,
+    explain: "Un 'custom Skill' dans Claude Code est un fichier SKILL.md qui guide Claude sur comment accomplir des tâches spécifiques. Fort plus-value pour ce job."
+  },
+  {
+    q: "Pydantic v2 sert principalement à :",
+    opts: ['ORM pour PostgreSQL', 'Validation de données + serialisation en Python', 'Framework web', 'Testing'],
+    correct: 1,
+    explain: "Pydantic v2 valide les types, sérialise JSON/dict, et définit les schémas API. Core de FastAPI. 2x plus rapide que v1 (Rust core)."
+  },
+  {
+    q: "多智能体协同 signifie :",
+    opts: ['Un seul agent puissant', 'Coordination multi-agents', 'Base de données multiple', 'Multiple modèles LLM'],
+    correct: 1,
+    explain: "多 = multiple, 智能体 = agents, 协同 = coordination. Le cœur de l'offre : faire collaborer plusieurs agents spécialisés."
+  },
+  {
+    q: "Pour évaluer la qualité d'un contenu généré par LLM, la meilleure approche est :",
+    opts: ['Vérifier la longueur du texte', 'LLM-as-Judge avec critères structurés', 'Compter les keywords', 'Checker la grammaire'],
+    correct: 1,
+    explain: "LLM-as-Judge : utiliser un LLM (souvent Haiku pour le coût) pour scorer la réponse d'un autre LLM selon des critères définis. Approche standard en prod."
+  },
+];
+
+let currentQ = 0;
+let score = 0;
+let answered = false;
+
+function renderQuiz() {
+  if (currentQ >= questions.length) {
+    showScore();
+    return;
+  }
+  const q = questions[currentQ];
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = `
+    <div class="quiz-card">
+      <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:12px">
+        QUESTION ${currentQ + 1} / ${questions.length} · Score: ${score}/${currentQ}
+      </div>
+      <div class="quiz-q">${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o, i) => `<div class="quiz-opt" onclick="answer(${i})" id="opt-${i}">${o}</div>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="feedback"></div>
+    </div>
+  `;
+  document.getElementById('next-btn').style.display = 'none';
+  answered = false;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const feedback = document.getElementById('feedback');
+
+  document.querySelectorAll('.quiz-opt').forEach((el, i) => {
+    if (i === q.correct) el.classList.add('correct');
+    else if (i === idx && i !== q.correct) el.classList.add('wrong');
+  });
+
+  if (idx === q.correct) {
+    score++;
+    feedback.className = 'quiz-feedback show ok';
+    feedback.textContent = '✅ Correct ! ' + q.explain;
+  } else {
+    feedback.className = 'quiz-feedback show fail';
+    feedback.textContent = '❌ Incorrect. ' + q.explain;
+  }
+
+  document.getElementById('next-btn').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  currentQ++;
+  renderQuiz();
+}
+
+function showScore() {
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('reset-btn').style.display = 'inline-flex';
+  const scoreDisplay = document.getElementById('score-display');
+  scoreDisplay.style.display = 'block';
+  const pct = Math.round((score / questions.length) * 100);
+  let msg = pct >= 80 ? '🔥 Excellent ! Tu es prêt pour l\'entretien.' :
+            pct >= 60 ? '👍 Bon niveau. Revoir les points faibles.' :
+            '📚 Continue à t\'entraîner. Reviens dans une semaine.';
+  document.getElementById('score-text').innerHTML = `
+    <div style="font-size:48px;font-weight:800;color:${pct>=80?'var(--green)':pct>=60?'var(--gold)':'var(--accent)'}">
+      ${score}/${questions.length}
+    </div>
+    <div style="font-size:20px;font-weight:700;margin:8px 0">${pct}%</div>
+    <div style="color:var(--muted);font-family:'Space Mono',monospace;font-size:14px">${msg}</div>
+  `;
+}
+
+function resetQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('score-display').style.display = 'none';
+  document.getElementById('reset-btn').style.display = 'none';
+  renderQuiz();
+}
+
+// ===== TAB NAVIGATION =====
+function switchTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'tech') renderSkills();
+}
+
+// ===== INIT =====
+renderVocab();
+renderQuiz();
+</script>
+</body>
+</html>
