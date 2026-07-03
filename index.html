@@ -455,6 +455,111 @@
     margin: 16px 0;
   }
 
+  /* ===== VECTOR DB COURSE ===== */
+  .intuition-hero { display:grid; grid-template-columns: 1.1fr 0.9fr; gap:28px; align-items:center; }
+  @media(max-width:900px){ .intuition-hero { grid-template-columns:1fr; } }
+  .big-analogy { font-size:19px; line-height:1.65; font-weight:700; }
+  .big-analogy .hl { color:var(--accent3); }
+  .big-analogy .hl2 { color:var(--accent); }
+  .big-analogy small { display:block; margin-top:14px; font-size:13px; font-weight:400; color:var(--muted); font-family:'Space Mono',monospace; }
+
+  .toy-embed { background:#0d0d14; border:1px solid var(--border); border-radius:8px; padding:22px; }
+  .toy-word { font-size:22px; font-weight:800; text-align:center; margin-bottom:6px; }
+  .toy-arrow { text-align:center; color:var(--accent2); font-size:20px; margin:6px 0; }
+  .toy-vec { display:flex; gap:5px; justify-content:center; flex-wrap:wrap; }
+  .toy-num { font-family:'Space Mono',monospace; font-size:12px; color:var(--accent3); background:rgba(6,182,212,0.08); padding:5px 9px; border-radius:4px; border:1px solid rgba(6,182,212,0.2); }
+
+  /* semantic map */
+  .semmap-wrap { display:grid; grid-template-columns: 1fr 300px; gap:20px; }
+  @media(max-width:900px){ .semmap-wrap { grid-template-columns:1fr; } }
+  .semmap { position:relative; width:100%; height:460px; background:radial-gradient(circle at 30% 30%, rgba(6,182,212,0.06), transparent 60%), radial-gradient(circle at 75% 75%, rgba(255,77,109,0.06), transparent 60%), #0b0b12; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .semmap-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .chip { position:absolute; transform:translate(-50%,-50%); padding:6px 13px; border-radius:20px; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; cursor:pointer; border:1.5px solid; white-space:nowrap; transition:all .3s cubic-bezier(.2,.8,.2,1); user-select:none; }
+  .chip:hover { transform:translate(-50%,-50%) scale(1.14); z-index:5; }
+  .chip.dim { opacity:0.28; filter:grayscale(.6); }
+  .chip.query { transform:translate(-50%,-50%) scale(1.28); box-shadow:0 0 0 3px var(--bg),0 0 22px currentColor; z-index:6; }
+  .chip.neighbor { box-shadow:0 0 16px currentColor; z-index:4; }
+  .semmap-info { background:#0d0d14; border:1px solid var(--border); border-radius:10px; padding:20px; }
+  .si-title { font-family:'Space Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:12px; }
+  .si-query { font-size:20px; font-weight:800; margin-bottom:16px; }
+  .si-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .si-rank { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); width:16px; }
+  .si-word { flex:0 0 auto; font-family:'Space Mono',monospace; font-size:13px; font-weight:700; }
+  .si-simbar { flex:1; height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+  .si-simfill { height:100%; border-radius:3px; transition:width .5s; }
+  .si-simpct { font-family:'Space Mono',monospace; font-size:11px; color:var(--accent3); width:38px; text-align:right; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+  .legend-item { display:flex; align-items:center; gap:6px; font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); }
+  .legend-dot { width:10px; height:10px; border-radius:50%; }
+
+  /* cosine slider */
+  .cos-grid { display:grid; grid-template-columns:280px 1fr; gap:24px; align-items:center; }
+  @media(max-width:900px){ .cos-grid { grid-template-columns:1fr; } }
+  .cos-svg { width:100%; height:240px; background:#0d0d14; border:1px solid var(--border); border-radius:10px; }
+  .cos-read { text-align:center; }
+  .cos-big { font-size:56px; font-weight:800; line-height:1; font-family:'Space Mono',monospace; }
+  .cos-verdict { font-size:16px; font-weight:700; margin:10px 0; }
+  .cos-slider { width:100%; margin:18px 0 8px; accent-color:var(--accent3); }
+  .cos-angle { font-family:'Space Mono',monospace; font-size:12px; color:var(--muted); }
+
+  /* text->vector */
+  .vec-compare { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  @media(max-width:900px){ .vec-compare { grid-template-columns:1fr; } }
+  .vbar-track { display:flex; gap:5px; align-items:flex-end; height:80px; margin:10px 0; }
+  .vbar { flex:1; border-radius:2px 2px 0 0; transition:height .5s cubic-bezier(.2,.8,.2,1); min-height:2px; }
+  .cand-btns { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+  .cand-btn { text-align:left; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:12px 14px; border-radius:6px; cursor:pointer; font-family:'Space Mono',monospace; font-size:13px; transition:all .2s; }
+  .cand-btn:hover { border-color:var(--accent3); }
+  .cand-btn.active { border-color:var(--accent3); background:rgba(6,182,212,0.08); }
+  .sim-gauge { text-align:center; margin-top:8px; }
+  .sim-gauge-num { font-size:42px; font-weight:800; font-family:'Space Mono',monospace; }
+
+  /* comparison */
+  .cmp-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .cmp-table th, .cmp-table td { padding:13px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  .cmp-table th { font-family:'Space Mono',monospace; text-transform:uppercase; font-size:11px; letter-spacing:1px; color:var(--muted); }
+  .cmp-table td:first-child { font-weight:700; }
+  .cmp-name { font-size:15px; font-weight:800; }
+  .cmp-tagline { font-family:'Space Mono',monospace; font-size:11px; color:var(--muted); margin-top:2px; }
+  .verdict-box { border-left:3px solid var(--accent3); background:rgba(6,182,212,0.05); padding:14px 18px; border-radius:0 6px 6px 0; margin-bottom:10px; }
+  .verdict-box.pg { border-color:var(--green); background:rgba(16,185,129,0.05); }
+  .verdict-box.qd { border-color:var(--accent2); background:rgba(124,58,237,0.05); }
+  .verdict-box.pc { border-color:var(--gold); background:rgba(245,158,11,0.05); }
+  .verdict-when { font-weight:700; font-size:14px; margin-bottom:4px; }
+  .verdict-txt { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* WEEK ACCORDION */
+  .wk { border:1px solid var(--border); border-radius:8px; margin-bottom:10px; background:var(--surface); overflow:hidden; transition:border-color .2s; }
+  .wk[open] { border-color:var(--accent2); }
+  .wk summary { list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; gap:12px; }
+  .wk summary::-webkit-details-marker { display:none; }
+  .wk summary:hover .wk-name { color:var(--accent3); }
+  .wk-name { font-size:14px; font-weight:700; transition:color .2s; }
+  .wk-sub { font-size:11px; color:var(--muted); font-family:'Space Mono',monospace; margin-top:2px; }
+  .wk-chev { margin-left:auto; transition:transform .25s; color:var(--muted); font-size:13px; flex-shrink:0; }
+  .wk[open] .wk-chev { transform:rotate(90deg); color:var(--accent2); }
+  .wk-body { padding:4px 18px 18px; border-top:1px solid var(--border); }
+  .wk-goal { background:rgba(16,185,129,0.06); border-left:3px solid var(--green); padding:11px 14px; border-radius:0 6px 6px 0; margin:14px 0 16px; font-size:13px; line-height:1.6; }
+  .wk-body .tone-label { margin:16px 0 6px; }
+  .wk-list { list-style:none; margin:0 0 6px; }
+  .wk-list li { font-size:13px; color:var(--muted); padding:5px 0 5px 20px; position:relative; line-height:1.55; }
+  .wk-list li::before { content:'▸'; position:absolute; left:2px; color:var(--accent3); }
+  .wk-list li b { color:var(--text); font-weight:700; }
+  .wk-list.done li::before { content:'✓'; color:var(--green); }
+  .wk-tags { margin:4px 0 6px; }
+
+  /* FILE TREE */
+  .filetree { background:#0d0d14; border:1px solid var(--border); border-radius:8px; padding:18px 20px; font-family:'Space Mono',monospace; font-size:12.5px; }
+  .ft-row { display:flex; align-items:center; gap:8px; padding:3px 0; }
+  .ft-name { display:flex; align-items:center; gap:7px; white-space:nowrap; }
+  .ft-cm { margin-left:auto; padding-left:14px; color:var(--muted); font-size:11px; white-space:nowrap; }
+  .ft-dir { color:var(--accent3); font-weight:700; }
+  .ft-file { color:var(--text); }
+  .ft-star { color:var(--gold); font-weight:700; }
+  .ft-root { color:var(--accent2); font-weight:700; font-size:14px; }
+  .ft-children { margin-left:8px; padding-left:16px; border-left:1px dashed var(--border); margin-top:2px; }
+  .ft-children .ft-row:hover { background:rgba(124,58,237,0.06); border-radius:4px; }
+
   /* scroll hint */
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: var(--bg); }
@@ -474,6 +579,7 @@
   <div class="nav-tab" onclick="switchTab('chinese')">🀄 Chinois</div>
   <div class="nav-tab" onclick="switchTab('tech')">⚡ Tech Core</div>
   <div class="nav-tab" onclick="switchTab('agent')">🤖 AI Agents</div>
+  <div class="nav-tab" onclick="switchTab('vectordb')">🧬 Vector DB</div>
   <div class="nav-tab" onclick="switchTab('project')">🏗 Projet Final</div>
   <div class="nav-tab" onclick="switchTab('quiz')">🎯 Quiz</div>
 </nav>
@@ -942,6 +1048,268 @@ LATENCY = prom.Histogram(<span class="c-str">'agent_latency_seconds'</span>, <sp
   </div>
 </div>
 
+<!-- ========== VECTOR DB ========== -->
+<div class="section" id="vectordb">
+  <h2>Vector DB — Comprendre par l'intuition</h2>
+  <p class="section-intro">
+    // pgvector · Qdrant · Pinecone — expliqué à partir de zéro.<br>
+    // Objectif : que ça devienne <span style="color:var(--accent3)">évident</span>. Clique, glisse, joue avec les démos.
+  </p>
+
+  <!-- 1. L'IDÉE EN 10 SECONDES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(6,182,212,0.1);color:var(--accent3)">💡</div>
+      <div><div class="card-title">L'idée en 10 secondes</div><div class="card-sub">// Avant toute technique, l'intuition</div></div>
+    </div>
+    <div class="intuition-hero">
+      <div class="big-analogy">
+        Un ordinateur ne comprend pas les <span class="hl2">mots</span>.<br>
+        Il ne comprend que les <span class="hl">nombres</span>.<br><br>
+        Une base vectorielle transforme chaque idée en <span class="hl">coordonnées sur une carte</span>.
+        Les choses qui <span class="hl">se ressemblent</span> se retrouvent <span class="hl">côte à côte</span>.
+        <small>→ Chercher devient simple : « donne-moi les points les plus proches de celui-ci ».<br>
+        Pas de mots-clés exacts. On cherche par <span style="color:var(--accent3)">SENS</span>.</small>
+      </div>
+      <div class="toy-embed">
+        <div class="toy-word" style="color:var(--accent)">🍎 « pomme »</div>
+        <div class="toy-arrow">↓ &nbsp;<span style="font-family:'Space Mono',monospace;font-size:12px;color:var(--muted)">le modèle d'embedding</span>&nbsp; ↓</div>
+        <div class="toy-vec">
+          <span class="toy-num">0.82</span><span class="toy-num">-0.14</span><span class="toy-num">0.55</span>
+          <span class="toy-num">0.03</span><span class="toy-num">0.91</span><span class="toy-num">-0.42</span>
+        </div>
+        <div style="text-align:center;font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:12px">
+          un <b style="color:var(--accent3)">vecteur</b> = une liste de nombres = 1 point dans l'espace<br>
+          <span style="color:var(--gold)">(en vrai : 384, 768 ou 1536 dimensions)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. CARTE SÉMANTIQUE INTERACTIVE -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">🗺</div>
+      <div><div class="card-title">La carte sémantique — clique un mot</div><div class="card-sub">// Une recherche vectorielle EN VRAI : trouver les voisins les plus proches</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:18px">
+      Voici 16 mots placés sur une carte selon leur <b style="color:var(--text)">sens</b>. Remarque : les fruits sont ensemble, les animaux ensemble, la tech ensemble… <b style="color:var(--accent3)">personne ne les a rangés à la main</b> — c'est leur vecteur qui décide.
+      <br>👉 <b style="color:var(--accent)">Clique n'importe quel mot</b> : la base illumine ses 3 voisins les plus proches. C'est <i>exactement</i> ce que fait une recherche vectorielle.
+    </p>
+    <div class="semmap-wrap">
+      <div class="semmap" id="semmap">
+        <svg class="semmap-lines" id="semmap-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="semmap-info" id="semmap-info"></div>
+    </div>
+    <div class="legend" id="semmap-legend"></div>
+    <div class="note" style="margin-top:18px">
+      🎯 En production, tes documents (PDF, tickets, produits…) sont des points sur une carte à 1536 dimensions. Une question devient un point, et la DB renvoie les documents <b>voisins</b>. C'est le cœur du <b>RAG</b>.
+    </div>
+  </div>
+
+  <!-- 3. SIMILARITÉ COSINUS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(16,185,129,0.1);color:var(--green)">📐</div>
+      <div><div class="card-title">« Proche » ça veut dire quoi ? — la similarité cosinus</div><div class="card-sub">// Glisse le curseur : 2 vecteurs, 1 angle, 1 score</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:18px">
+      La mesure la plus utilisée n'est pas la distance, mais l'<b style="color:var(--text)">angle</b> entre deux vecteurs.
+      Même direction = même sens = score proche de <b style="color:var(--green)">1</b>. Direction opposée = sens contraire = score négatif.
+      <b style="color:var(--accent3)">Glisse le curseur</b> et observe.
+    </p>
+    <div class="cos-grid">
+      <svg class="cos-svg" id="cos-svg" viewBox="0 0 100 100"></svg>
+      <div class="cos-read">
+        <div class="cos-big" id="cos-val">1.00</div>
+        <div class="cos-verdict" id="cos-verdict"></div>
+        <input type="range" min="0" max="180" value="20" class="cos-slider" id="cos-slider" oninput="updateCos(this.value)">
+        <div class="cos-angle">Angle entre les vecteurs : <span id="cos-angle">20</span>°</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      💡 Retiens juste : <b>similarité 1.0</b> = identique · <b>0.8+</b> = très proche · <b>~0.5</b> = vaguement lié · <b>0 et moins</b> = rien à voir / opposé.
+    </div>
+  </div>
+
+  <!-- 4. TEXTE -> VECTEUR -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(255,77,109,0.1);color:var(--accent)">🔢</div>
+      <div><div class="card-title">Deux phrases qui se ressemblent = deux vecteurs qui se ressemblent</div><div class="card-sub">// Clique une phrase et compare son « empreinte » à la référence</div></div>
+    </div>
+    <div class="vec-compare">
+      <div>
+        <div class="tone-label">Phrase de référence 🔒</div>
+        <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-bottom:6px">« Le chat dort sur le canapé »</div>
+        <div class="vbar-track" id="vec-ref"></div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)">son empreinte vectorielle (fixe)</div>
+      </div>
+      <div>
+        <div class="tone-label">Compare avec…</div>
+        <div class="cand-btns" id="cand-btns"></div>
+        <div class="vbar-track" id="vec-sel" style="margin-top:14px"></div>
+        <div class="sim-gauge">
+          <div class="sim-gauge-num" id="vec-sim">—</div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted)" id="vec-sim-label">clique une phrase ci-dessus</div>
+        </div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:18px">
+      🧠 « félin qui se repose » ne partage <b>aucun mot</b> avec « chat qui dort » — mais leurs vecteurs sont quasi identiques. Voilà pourquoi la recherche vectorielle bat la recherche par mots-clés.
+    </div>
+  </div>
+
+  <!-- 5. POURQUOI "APPROXIMATIF" -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(245,158,11,0.1);color:var(--gold)">⚡</div>
+      <div><div class="card-title">Le piège : 10 millions de points</div><div class="card-sub">// Pourquoi on parle de recherche « approximative » (ANN / HNSW)</div></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="tone-label" style="color:var(--accent)">❌ La méthode naïve</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.8">
+          Pour trouver les voisins, comparer la requête à <b style="color:var(--text)">chaque</b> point.
+          Avec 10M de documents × 1536 dimensions, c'est des <b style="color:var(--accent)">milliards</b> de calculs par recherche. Trop lent. 🐌
+        </p>
+      </div>
+      <div>
+        <div class="tone-label" style="color:var(--green)">✅ L'astuce : HNSW</div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.8">
+          On construit un <b style="color:var(--text)">réseau de raccourcis</b> (comme le métro : lignes express + lignes locales). On « saute » de proche en proche vers la bonne zone au lieu de tout visiter.
+          Résultat : ~99% de précision, <b style="color:var(--green)">1000× plus rapide</b>.
+        </p>
+      </div>
+    </div>
+    <div class="note">
+      🔑 <b>ANN</b> = Approximate Nearest Neighbors. On accepte de rater 1% des résultats pour aller 1000× plus vite. <b>HNSW</b> est l'algo star, présent dans pgvector, Qdrant ET Pinecone.
+    </div>
+  </div>
+
+  <!-- 6. LES 3 BASES -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(124,58,237,0.1);color:var(--accent2)">🏆</div>
+      <div><div class="card-title">pgvector vs Qdrant vs Pinecone</div><div class="card-sub">// Même idée, trois philosophies. Lequel choisir ?</div></div>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>Critère</th>
+            <th><div class="cmp-name" style="color:var(--green)">pgvector</div><div class="cmp-tagline">extension PostgreSQL</div></th>
+            <th><div class="cmp-name" style="color:var(--accent2)">Qdrant</div><div class="cmp-tagline">DB vectorielle open-source</div></th>
+            <th><div class="cmp-name" style="color:var(--gold)">Pinecone</div><div class="cmp-tagline">service managé (SaaS)</div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>En une phrase</td><td>« J'ajoute des vecteurs à ma DB SQL existante »</td><td>« Un moteur vectoriel rapide que j'héberge »</td><td>« Je branche une API, zéro serveur à gérer »</td></tr>
+          <tr><td>Installation</td><td><span class="tag tag-green">CREATE EXTENSION</span></td><td><span class="tag tag-purple">Docker / cloud</span></td><td><span class="tag tag-gold">clé API</span></td></tr>
+          <tr><td>Où vivent les données</td><td>Chez toi, dans Postgres</td><td>Chez toi ou leur cloud</td><td>Uniquement leur cloud</td></tr>
+          <tr><td>Filtres + SQL classique</td><td><span style="color:var(--green)">★★★ natif (JOIN, WHERE)</span></td><td><span style="color:var(--accent3)">★★ filtres riches</span></td><td><span style="color:var(--gold)">★★ filtres metadata</span></td></tr>
+          <tr><td>Passage à l'échelle (100M+)</td><td><span style="color:var(--gold)">★★ demande du tuning</span></td><td><span style="color:var(--green)">★★★ excellent</span></td><td><span style="color:var(--green)">★★★ automatique</span></td></tr>
+          <tr><td>Coût de départ</td><td><span style="color:var(--green)">gratuit</span></td><td><span style="color:var(--green)">gratuit (self-host)</span></td><td><span style="color:var(--gold)">payant à l'usage</span></td></tr>
+          <tr><td>Effort d'ops</td><td>faible (tu as déjà Postgres)</td><td>moyen (tu gères le service)</td><td><span style="color:var(--green)">zéro</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:28px">Quand choisir quoi ?</h3>
+    <div class="verdict-box pg">
+      <div class="verdict-when">🟢 pgvector — commence ici par défaut</div>
+      <div class="verdict-txt">Tu utilises déjà PostgreSQL et tu as &lt; quelques millions de vecteurs. Zéro nouvelle infra, tu combines recherche vectorielle et requêtes SQL normales dans une seule DB. Idéal pour un MVP ou un RAG d'entreprise.</div>
+    </div>
+    <div class="verdict-box qd">
+      <div class="verdict-when">🟣 Qdrant — quand la recherche vectorielle EST le produit</div>
+      <div class="verdict-txt">Beaucoup de vecteurs, besoin de filtres avancés, de performance et de garder la main (open-source, self-host possible). Le choix « sérieux » quand pgvector commence à souffrir.</div>
+    </div>
+    <div class="verdict-box pc">
+      <div class="verdict-when">🟡 Pinecone — quand tu ne veux RIEN gérer</div>
+      <div class="verdict-txt">Tu veux scaler à des centaines de millions de vecteurs sans toucher à un serveur, et le budget suit. Une clé API, ça marche, ça scale tout seul. Rapidité de mise en prod maximale, contre du lock-in et un coût récurrent.</div>
+    </div>
+  </div>
+
+  <!-- 7. CODE / CHEAT SHEET -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(6,182,212,0.1);color:var(--accent3)">⌨</div>
+      <div><div class="card-title">Le même geste dans les 3 bases</div><div class="card-sub">// « range ce vecteur » puis « trouve les 5 plus proches »</div></div>
+    </div>
+    <div class="grid-3">
+      <div>
+        <div class="tone-label" style="color:var(--green)">pgvector</div>
+        <div class="code-block">
+<span class="c-cm">-- 1. activer</span>
+<span class="c-kw">CREATE EXTENSION</span> vector;
+
+<span class="c-cm">-- 2. table</span>
+<span class="c-kw">CREATE TABLE</span> docs (
+  id <span class="c-kw">bigserial</span>,
+  contenu <span class="c-kw">text</span>,
+  embedding <span class="c-cls">vector</span>(<span class="c-num">1536</span>)
+);
+
+<span class="c-cm">-- 3. top 5 voisins</span>
+<span class="c-cm">-- (&lt;=&gt; = distance cosinus)</span>
+<span class="c-kw">SELECT</span> contenu
+<span class="c-kw">FROM</span> docs
+<span class="c-kw">ORDER BY</span> embedding <span class="c-kw">&lt;=&gt;</span> <span class="c-str">$1</span>
+<span class="c-kw">LIMIT</span> <span class="c-num">5</span>;
+        </div>
+      </div>
+      <div>
+        <div class="tone-label" style="color:var(--accent2)">Qdrant</div>
+        <div class="code-block">
+<span class="c-kw">from</span> qdrant_client <span class="c-kw">import</span> QdrantClient
+
+qd = QdrantClient(<span class="c-str">"localhost"</span>)
+
+<span class="c-cm"># ranger un vecteur</span>
+qd.upsert(<span class="c-str">"docs"</span>, points=[{
+  <span class="c-str">"id"</span>: <span class="c-num">1</span>,
+  <span class="c-str">"vector"</span>: vec,
+  <span class="c-str">"payload"</span>: {<span class="c-str">"txt"</span>: contenu},
+}])
+
+<span class="c-cm"># top 5 voisins</span>
+hits = qd.search(
+  <span class="c-str">"docs"</span>,
+  query_vector=q_vec,
+  limit=<span class="c-num">5</span>,
+)
+        </div>
+      </div>
+      <div>
+        <div class="tone-label" style="color:var(--gold)">Pinecone</div>
+        <div class="code-block">
+<span class="c-kw">from</span> pinecone <span class="c-kw">import</span> Pinecone
+
+pc = Pinecone(api_key=<span class="c-str">"..."</span>)
+idx = pc.Index(<span class="c-str">"docs"</span>)
+
+<span class="c-cm"># ranger un vecteur</span>
+idx.upsert([(
+  <span class="c-str">"id-1"</span>, vec,
+  {<span class="c-str">"txt"</span>: contenu},
+)])
+
+<span class="c-cm"># top 5 voisins</span>
+res = idx.query(
+  vector=q_vec,
+  top_k=<span class="c-num">5</span>,
+  include_metadata=<span class="c-num">True</span>,
+)
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      ✅ Vu de haut, c'est <b>toujours le même geste</b> : (1) transformer le texte en vecteur avec un modèle d'embedding, (2) <b>upsert</b> pour ranger, (3) <b>query / search</b> pour trouver les k plus proches. Change juste le fournisseur.
+    </div>
+  </div>
+</div>
+
 <!-- ========== AGENT ========== -->
 <div class="section" id="agent">
   <h2>AI Agents — L'Essentiel</h2>
@@ -1190,40 +1558,157 @@ Réponds en JSON : {{"score": X, "feedback": "...", "improvements": [...]}}
     </div>
     <div class="grid-2">
       <div>
-        <div class="skill-row">
-          <div><div class="skill-name">S9 : Architecture + RAG de base</div><div class="skill-sub">// Schema DB · Vector store · FastAPI skeleton</div></div>
-          <span class="tag tag-cyan">W9</span>
-        </div>
-        <div class="skill-row">
-          <div><div class="skill-name">S10 : Content Agent complet</div><div class="skill-sub">// LangGraph pipeline · 3 plateformes · eval</div></div>
-          <span class="tag tag-purple">W10</span>
-        </div>
-        <div class="skill-row">
-          <div><div class="skill-name">S11 : Ad Agent + Dashboard</div><div class="skill-sub">// React UI · WebSocket streaming · charts</div></div>
-          <span class="tag tag-red">W11</span>
-        </div>
-        <div class="skill-row">
-          <div><div class="skill-name">S12 : Polish + Blog + Open Source</div><div class="skill-sub">// README · Tests · Article Medium/GitHub</div></div>
-          <span class="tag tag-gold">W12</span>
-        </div>
+        <div class="tone-label" style="margin-bottom:10px">// Clique une semaine pour tout le détail 👇</div>
+
+        <!-- S9 -->
+        <details class="wk">
+          <summary>
+            <span class="tag tag-cyan">W9</span>
+            <div><div class="wk-name">S9 : Architecture + RAG de base</div><div class="wk-sub">// Schema DB · Vector store · FastAPI skeleton</div></div>
+            <span class="wk-chev">▶</span>
+          </summary>
+          <div class="wk-body">
+            <div class="wk-goal">🎯 <b>Objectif :</b> poser les fondations. À la fin, tu poses une question et le système retrouve tout seul le bon document. C'est le squelette sur lequel tout le reste se greffe.</div>
+            <div class="tone-label">🛠 Ce que tu construis</div>
+            <ul class="wk-list">
+              <li>Un repo + <b>docker-compose</b> (Postgres+pgvector, Redis) qui démarre en <b>une seule commande</b></li>
+              <li>Le <b>schéma de base</b> : tables documents, embeddings, campaigns</li>
+              <li>Le pipeline d'ingestion : découper les docs en <b>chunks</b> → embeddings → stocker dans le vector store</li>
+              <li>Un endpoint FastAPI <b>/search</b> qui renvoie les k documents les plus proches</li>
+            </ul>
+            <div class="tone-label">🧠 Concepts à maîtriser</div>
+            <div class="wk-tags">
+              <span class="tag tag-cyan">chunking</span><span class="tag tag-cyan">embeddings</span><span class="tag tag-cyan">pgvector</span><span class="tag tag-purple">top-k search</span><span class="tag tag-purple">FastAPI</span><span class="tag tag-green">docker-compose</span>
+            </div>
+            <div class="tone-label">✅ Fini quand…</div>
+            <ul class="wk-list done">
+              <li><code>docker compose up</code> lance tout sans erreur</li>
+              <li>Tu ingères 20 docs et /search renvoie des résultats <b>pertinents</b></li>
+              <li>Code commité + README qui explique comment lancer</li>
+            </ul>
+            <div class="note">💡 <b>Piège de novice :</b> ne sur-découpe pas. Des chunks trop petits perdent le contexte, trop gros diluent le sens. Vise <b>300–500 tokens</b> avec un léger chevauchement.</div>
+          </div>
+        </details>
+
+        <!-- S10 -->
+        <details class="wk">
+          <summary>
+            <span class="tag tag-purple">W10</span>
+            <div><div class="wk-name">S10 : Content Agent complet</div><div class="wk-sub">// LangGraph pipeline · 3 plateformes · eval</div></div>
+            <span class="wk-chev">▶</span>
+          </summary>
+          <div class="wk-body">
+            <div class="wk-goal">🎯 <b>Objectif :</b> passer d'un RAG passif à un <b>agent qui agit</b>. Il génère du contenu marketing adapté à 3 plateformes, en s'appuyant sur ta base de connaissances.</div>
+            <div class="tone-label">🛠 Ce que tu construis</div>
+            <ul class="wk-list">
+              <li>Un pipeline <b>LangGraph</b> avec des étapes explicites : chercher le contexte → rédiger → adapter par plateforme → vérifier</li>
+              <li>Des <b>prompts spécialisés</b> par plateforme (Douyin / Xiaohongshu / TikTok)</li>
+              <li>Une boucle d'<b>auto-correction</b> : l'agent relit et corrige sa propre sortie</li>
+              <li>Une mini-<b>évaluation</b> : un LLM-juge note la qualité sur 10</li>
+            </ul>
+            <div class="tone-label">🧠 Concepts à maîtriser</div>
+            <div class="wk-tags">
+              <span class="tag tag-purple">LangGraph</span><span class="tag tag-purple">état / nœuds</span><span class="tag tag-cyan">prompt engineering</span><span class="tag tag-cyan">structured output</span><span class="tag tag-gold">LLM-as-judge</span><span class="tag tag-red">retries</span>
+            </div>
+            <div class="tone-label">✅ Fini quand…</div>
+            <ul class="wk-list done">
+              <li>Une commande génère <b>3 variantes cohérentes</b> à partir d'un seul brief</li>
+              <li>Chaque sortie passe l'éval avec un score <b>&gt; 7/10</b></li>
+              <li>Les étapes de l'agent sont <b>traçables</b> (tu vois ce qu'il a fait)</li>
+            </ul>
+            <div class="note">💡 <b>Piège de novice :</b> un prompt géant qui fait tout = ingérable. Découpe en petites étapes LangGraph, chacune avec <b>un seul job</b>. Bien plus facile à débugger et à améliorer.</div>
+          </div>
+        </details>
+
+        <!-- S11 -->
+        <details class="wk">
+          <summary>
+            <span class="tag tag-red">W11</span>
+            <div><div class="wk-name">S11 : Ad Agent + Dashboard</div><div class="wk-sub">// React UI · WebSocket streaming · charts</div></div>
+            <span class="wk-chev">▶</span>
+          </summary>
+          <div class="wk-body">
+            <div class="wk-goal">🎯 <b>Objectif :</b> rendre le tout <b>visible et vivant</b>. Une interface où l'on voit les agents travailler en temps réel — c'est ce qui impressionne en démo et en entretien.</div>
+            <div class="tone-label">🛠 Ce que tu construis</div>
+            <ul class="wk-list">
+              <li>Un <b>Ad Agent</b> : analyse des performances + suggestions d'optimisation de budget</li>
+              <li>Un <b>dashboard</b> React/Next.js : campagnes, contenu généré, métriques</li>
+              <li>Le <b>WebSocket</b> : le texte de l'agent s'affiche en streaming, token par token</li>
+              <li>Des <b>graphiques</b> (charts) des KPIs</li>
+            </ul>
+            <div class="tone-label">🧠 Concepts à maîtriser</div>
+            <div class="wk-tags">
+              <span class="tag tag-cyan">React hooks</span><span class="tag tag-purple">WebSocket</span><span class="tag tag-purple">streaming</span><span class="tag tag-red">état temps réel</span><span class="tag tag-gold">data viz</span><span class="tag tag-cyan">Next.js</span>
+            </div>
+            <div class="tone-label">✅ Fini quand…</div>
+            <ul class="wk-list done">
+              <li>Tu cliques « générer » et vois le texte apparaître <b>en direct</b></li>
+              <li>Le dashboard affiche au moins <b>3 métriques réelles</b> venues du backend</li>
+              <li>L'UI est responsive et propre</li>
+            </ul>
+            <div class="note">💡 <b>Piège de novice :</b> ne bloque pas l'UI en attendant la réponse complète du LLM. <b>Streame</b> — l'utilisateur voit que « ça travaille », l'expérience perçue est 10× meilleure.</div>
+          </div>
+        </details>
+
+        <!-- S12 -->
+        <details class="wk">
+          <summary>
+            <span class="tag tag-gold">W12</span>
+            <div><div class="wk-name">S12 : Polish + Blog + Open Source</div><div class="wk-sub">// README · Tests · Article Medium/GitHub</div></div>
+            <span class="wk-chev">▶</span>
+          </summary>
+          <div class="wk-body">
+            <div class="wk-goal">🎯 <b>Objectif :</b> transformer un projet en <b>carte de visite</b>. C'est ce que le recruteur voit en premier. Ici : 20% de code, 80% de présentation.</div>
+            <div class="tone-label">🛠 Ce que tu construis</div>
+            <ul class="wk-list">
+              <li>Un <b>README impeccable</b> : schéma d'architecture, GIF de démo, guide d'installation</li>
+              <li>Des <b>tests</b> (au moins le chemin critique) + une CI <b>GitHub Actions verte</b></li>
+              <li>Des <b>évaluations RAGAS</b> documentées, chiffres à l'appui</li>
+              <li>Un <b>article de blog</b> : « Comment j'ai construit un système multi-agents marketing »</li>
+            </ul>
+            <div class="tone-label">🧠 Concepts à maîtriser</div>
+            <div class="wk-tags">
+              <span class="tag tag-green">pytest</span><span class="tag tag-green">GitHub Actions</span><span class="tag tag-gold">RAGAS</span><span class="tag tag-cyan">technical writing</span><span class="tag tag-red">storytelling</span>
+            </div>
+            <div class="tone-label">✅ Fini quand…</div>
+            <ul class="wk-list done">
+              <li>Un inconnu peut cloner, lancer et comprendre le projet en <b>&lt; 10 min</b></li>
+              <li>Le <b>badge CI est vert</b>, la couverture de test affichée</li>
+              <li>L'article est <b>publié</b> (Medium/Dev.to) avec lien vers le repo</li>
+            </ul>
+            <div class="note">💡 <b>Piège de novice :</b> un projet génial sans README = invisible. Un recruteur passe 30s sur ton GitHub. Le README et le GIF de démo comptent <b>autant que le code</b>.</div>
+          </div>
+        </details>
       </div>
-      <div class="code-block" style="font-size:11px">
-<span class="c-cm"># Structure du repo GitHub</span>
-marketingos/
-├── frontend/          <span class="c-cm"># Next.js dashboard</span>
-│   ├── app/
-│   ├── components/
-│   └── lib/
-├── backend/           <span class="c-cm"># FastAPI</span>
-│   ├── api/
-│   ├── agents/        <span class="c-cm"># LangGraph</span>
-│   ├── rag/           <span class="c-cm"># Knowledge base</span>
-│   ├── tasks/         <span class="c-cm"># Celery</span>
-│   └── core/
-├── evals/             <span class="c-cm"># RAGAS evaluations</span>
-├── docs/              <span class="c-cm"># Architecture docs</span>
-├── docker-compose.yml
-└── README.md          <span class="c-cm"># ← Carte de visite</span>
+      <div>
+        <div class="tone-label" style="margin-bottom:10px">// Structure du repo GitHub</div>
+        <div class="filetree">
+          <div class="ft-row"><span class="ft-name">📦 <span class="ft-root">marketingos/</span></span></div>
+          <div class="ft-children">
+
+            <div class="ft-row"><span class="ft-name">📁 <span class="ft-dir">frontend/</span></span><span class="ft-cm">Next.js dashboard</span></div>
+            <div class="ft-children">
+              <div class="ft-row"><span class="ft-name">📂 app/</span></div>
+              <div class="ft-row"><span class="ft-name">📂 components/</span></div>
+              <div class="ft-row"><span class="ft-name">📂 lib/</span></div>
+            </div>
+
+            <div class="ft-row"><span class="ft-name">📁 <span class="ft-dir">backend/</span></span><span class="ft-cm">FastAPI</span></div>
+            <div class="ft-children">
+              <div class="ft-row"><span class="ft-name">📂 api/</span></div>
+              <div class="ft-row"><span class="ft-name">📂 agents/</span><span class="ft-cm">LangGraph</span></div>
+              <div class="ft-row"><span class="ft-name">📂 rag/</span><span class="ft-cm">Knowledge base</span></div>
+              <div class="ft-row"><span class="ft-name">📂 tasks/</span><span class="ft-cm">Celery</span></div>
+              <div class="ft-row"><span class="ft-name">📂 core/</span></div>
+            </div>
+
+            <div class="ft-row"><span class="ft-name">📁 <span class="ft-dir">evals/</span></span><span class="ft-cm">RAGAS evaluations</span></div>
+            <div class="ft-row"><span class="ft-name">📁 <span class="ft-dir">docs/</span></span><span class="ft-cm">Architecture docs</span></div>
+            <div class="ft-row"><span class="ft-name">🐳 <span class="ft-file">docker-compose.yml</span></span></div>
+            <div class="ft-row"><span class="ft-name">📖 <span class="ft-star">README.md</span></span><span class="ft-cm">← Carte de visite</span></div>
+
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1565,9 +2050,147 @@ function switchTab(id) {
   if (id === 'tech') renderSkills();
 }
 
+// ===== VECTOR DB : CARTE SÉMANTIQUE =====
+const semClusters = {
+  fruit:  { label:'🍎 Fruits',   col:'#10b981' },
+  animal: { label:'🐶 Animaux',  col:'#06b6d4' },
+  tech:   { label:'💻 Tech',      col:'#a78bfa' },
+  emo:    { label:'❤️ Émotions', col:'#ff4d6d' },
+};
+const semWords = [
+  {t:'pomme', x:16,y:22,c:'fruit'},  {t:'banane', x:28,y:17,c:'fruit'},
+  {t:'orange', x:15,y:34,c:'fruit'}, {t:'fraise', x:30,y:31,c:'fruit'},
+  {t:'chien', x:71,y:18,c:'animal'}, {t:'chat', x:84,y:22,c:'animal'},
+  {t:'lion', x:70,y:32,c:'animal'},  {t:'cheval', x:85,y:33,c:'animal'},
+  {t:'serveur', x:17,y:70,c:'tech'}, {t:'code', x:30,y:67,c:'tech'},
+  {t:'réseau', x:15,y:82,c:'tech'},  {t:'données', x:31,y:83,c:'tech'},
+  {t:'joie', x:71,y:68,c:'emo'},     {t:'amour', x:85,y:69,c:'emo'},
+  {t:'peur', x:70,y:83,c:'emo'},     {t:'colère', x:86,y:82,c:'emo'},
+];
+function rgba(hex,a){ const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+
+function renderSemMap(){
+  const map = document.getElementById('semmap');
+  if(!map || map.dataset.built) return;
+  semWords.forEach((w,i)=>{
+    const col = semClusters[w.c].col;
+    const chip = document.createElement('div');
+    chip.className = 'chip'; chip.id = 'chip-'+i; chip.textContent = w.t;
+    chip.style.left = w.x+'%'; chip.style.top = w.y+'%';
+    chip.style.color = col; chip.style.borderColor = col;
+    chip.style.background = rgba(col,0.12);
+    chip.onclick = ()=> selectSemWord(i);
+    map.appendChild(chip);
+  });
+  document.getElementById('semmap-legend').innerHTML =
+    Object.values(semClusters).map(c=>
+      `<div class="legend-item"><span class="legend-dot" style="background:${c.col}"></span>${c.label}</div>`).join('');
+  map.dataset.built = '1';
+  selectSemWord(0); // intuition immédiate
+}
+
+function selectSemWord(qi){
+  const q = semWords[qi];
+  const dists = semWords.map((w,i)=>({i,w,d:Math.hypot(w.x-q.x,w.y-q.y)}))
+    .filter(o=>o.i!==qi).sort((a,b)=>a.d-b.d);
+  const neighbors = dists.slice(0,3);
+  const nSet = new Set(neighbors.map(n=>n.i));
+
+  semWords.forEach((w,i)=>{
+    const chip = document.getElementById('chip-'+i);
+    chip.classList.remove('query','neighbor','dim');
+    if(i===qi) chip.classList.add('query');
+    else if(nSet.has(i)) chip.classList.add('neighbor');
+    else chip.classList.add('dim');
+  });
+
+  const col = semClusters[q.c].col;
+  document.getElementById('semmap-lines').innerHTML = neighbors.map(n=>
+    `<line x1="${q.x}" y1="${q.y}" x2="${n.w.x}" y2="${n.w.y}" stroke="${col}" stroke-width="0.4" stroke-dasharray="1.6 1.2" opacity="0.75"/>`).join('');
+
+  const maxD = 95;
+  document.getElementById('semmap-info').innerHTML =
+    `<div class="si-title">Requête</div>
+     <div class="si-query" style="color:${col}">${q.t}</div>
+     <div class="si-title">Voisins les plus proches</div>` +
+    neighbors.map((n,idx)=>{
+      const sim = Math.max(2, Math.round(100 - n.d/maxD*100));
+      const ncol = semClusters[n.w.c].col;
+      return `<div class="si-row">
+        <span class="si-rank">${idx+1}</span>
+        <span class="si-word" style="color:${ncol}">${n.w.t}</span>
+        <span class="si-simbar"><span class="si-simfill" style="width:${sim}%;background:${ncol}"></span></span>
+        <span class="si-simpct">${sim}%</span>
+      </div>`;
+    }).join('') +
+    `<div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;line-height:1.5">
+      Tous du même thème ✔<br>Le sens = la proximité.</div>`;
+}
+
+// ===== SIMILARITÉ COSINUS =====
+function updateCos(deg){
+  deg = +deg;
+  const rad = deg*Math.PI/180;
+  const cos = Math.cos(rad);
+  const ox=50, oy=80, len=42;
+  const ax=ox+len, ay=oy;                       // vecteur A (horizontal)
+  const bx=ox+len*Math.cos(rad), by=oy-len*Math.sin(rad); // vecteur B
+  const arcR=15;
+  const arc = `M ${ox+arcR} ${oy} A ${arcR} ${arcR} 0 0 0 ${ox+arcR*Math.cos(rad)} ${oy-arcR*Math.sin(rad)}`;
+  document.getElementById('cos-svg').innerHTML = `
+    <path d="${arc}" fill="none" stroke="#f59e0b" stroke-width="0.8" opacity="0.6"/>
+    <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="#06b6d4" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="${ax}" cy="${ay}" r="2.2" fill="#06b6d4"/>
+    <text x="${ax+2}" y="${ay+1}" fill="#06b6d4" font-size="4" font-family="monospace">A</text>
+    <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#ff4d6d" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="${bx}" cy="${by}" r="2.2" fill="#ff4d6d"/>
+    <text x="${bx-1}" y="${by-2}" fill="#ff4d6d" font-size="4" font-family="monospace">B</text>
+    <circle cx="${ox}" cy="${oy}" r="1.6" fill="#e8e8f0"/>`;
+  document.getElementById('cos-val').textContent = cos.toFixed(2);
+  document.getElementById('cos-angle').textContent = deg;
+  let v, c;
+  if(cos>0.9){ v='Quasi identique 🎯'; c='var(--green)'; }
+  else if(cos>0.6){ v='Très proche ✅'; c='var(--accent3)'; }
+  else if(cos>0.2){ v='Vaguement lié 🤔'; c='var(--gold)'; }
+  else if(cos>-0.2){ v='Rien à voir 🚫'; c='var(--muted)'; }
+  else { v='Sens opposé ↔️'; c='var(--accent)'; }
+  const vd = document.getElementById('cos-verdict'); vd.textContent = v; vd.style.color = c;
+  document.getElementById('cos-val').style.color = c;
+}
+
+// ===== TEXTE -> VECTEUR =====
+const vecRef = [0.90,0.82,0.14,0.20,0.86,0.10,0.30,0.22];
+const vecCands = [
+  {label:'« Un félin se repose sur le sofa »', vec:[0.87,0.80,0.17,0.24,0.82,0.13,0.28,0.25]},
+  {label:'« Le chien court dans le jardin »',   vec:[0.68,0.34,0.55,0.22,0.44,0.18,0.52,0.30]},
+  {label:'« La bourse a chuté aujourd\'hui »',  vec:[0.12,0.20,0.72,0.90,0.10,0.85,0.20,0.74]},
+];
+function cosine(a,b){ let d=0,na=0,nb=0; for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i];} return d/(Math.sqrt(na)*Math.sqrt(nb)); }
+function barsHTML(vec,grad){ return vec.map(v=>`<div class="vbar" style="height:${Math.round(v*100)}%;background:${grad}"></div>`).join(''); }
+
+function renderVecDemo(){
+  document.getElementById('vec-ref').innerHTML = barsHTML(vecRef,'linear-gradient(to top,#7c3aed,#06b6d4)');
+  document.getElementById('cand-btns').innerHTML = vecCands.map((c,i)=>
+    `<button class="cand-btn" id="cand-${i}" onclick="pickCand(${i})">${c.label}</button>`).join('');
+  document.getElementById('vec-sel').innerHTML = barsHTML([0,0,0,0,0,0,0,0],'var(--border)');
+}
+function pickCand(i){
+  vecCands.forEach((_,j)=>document.getElementById('cand-'+j).classList.toggle('active',j===i));
+  const sim = cosine(vecRef, vecCands[i].vec);
+  const pct = Math.round(sim*100);
+  let col = sim>0.9?'var(--green)':sim>0.6?'var(--accent3)':sim>0.3?'var(--gold)':'var(--accent)';
+  document.getElementById('vec-sel').innerHTML = barsHTML(vecCands[i].vec, `linear-gradient(to top,${col=='var(--green)'?'#10b981':col=='var(--accent3)'?'#06b6d4':col=='var(--gold)'?'#f59e0b':'#ff4d6d'},#7c3aed)`);
+  const num = document.getElementById('vec-sim'); num.textContent = pct+'%'; num.style.color = col;
+  document.getElementById('vec-sim-label').textContent =
+    sim>0.9?'quasi identique — même empreinte !':sim>0.6?'proche — sens voisin':sim>0.3?'moyennement lié':'très éloigné — autre sujet';
+}
+
 // ===== INIT =====
 renderVocab();
 renderQuiz();
+renderSemMap();
+updateCos(20);
+renderVecDemo();
 </script>
 </body>
 </html>
